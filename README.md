@@ -2,7 +2,7 @@
 
 ## 📘 Linear Algebra Visualized
 
-A webapp for helping learners visualize linear algebra operations for enjoyment and improving intuitive understanding.
+A webapp for helping learners visualize linear algebra operations for improving intuitive understanding and general enjoyment.
 
 ---
 
@@ -13,7 +13,7 @@ A webapp for helping learners visualize linear algebra operations for enjoyment 
 |------|------|-----------------|
 | Talon | Product Manager / Graphics | talon-svc |
 | Isaac | UI/UX Designer / HTML and CSS | i-peebles |
-| Wesley | Operations Engineer / Architecture and State Management | mistermedler |
+| Wesley | Operations Engineer / Architecture and State Management | mistermeddler |
 | Arlen | Project Coordinator / Core Logic and QA | arlenhills |
 
 
@@ -38,11 +38,8 @@ A webapp for helping learners visualize linear algebra operations for enjoyment 
 
 The following features will be delivered by the end of the quarter.
 
-- **Hosted Web Page**
-  - A web page hosted and publicly accessible with a basic user interface with buttons, number entry, and mouse input.
-
 - **Matrix Input**
-  - An interface for the user to enter integers and decimal numbers into a 2x2 matrix to represent a linear transformation.
+  - An interface for the user to enter integers and decimal numbers into one or more 2x2 matrices to represent a linear transformation.
 - **Coordinate Plane Visualization**
   - A coordinate plane to represent the transformation denoted by the matrix input, with draggable basis vectors providing an alternative input to number entry.
 - **Grid Animation**
@@ -53,7 +50,7 @@ The following features will be delivered by the end of the quarter.
 The following features would enhance the application but may not be achieved within the
 quarter.
 
-- **Gauss-Jordan Elimination**
+- **Gauss-Jordan Elimination Demonstration**
 
 - **Pleasant Sounds and Animations**
 
@@ -84,7 +81,7 @@ quarter.
 
 ## 🧠 Definition of Done (DoD)
 A feature is **done** when:
-- Code is reviewed and merged into `main`
+- Code is reviewed by two members and merged into `main`
 - Has been reviewed by two members
 - Relevant tests pass
 - The feature can be demonstrated without breaking existing functionality
