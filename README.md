@@ -1,113 +1,110 @@
-# 🧭 CS 301 Group Project — README Template
+# Linear Algebra Visualized
 
-Use this README as the front page of your team’s GitHub repository.  
-Fill out every section clearly. The **FlowSpace** example is shown in *italics* to demonstrate what a complete entry looks like.
+## 📘 Linear Algebra Visualized
 
----
-
-## 📘 Project Name
-**Your Entry:**  
-> *(e.g., FlowSpace)*  
-A smart scheduling assistant that helps users maximize contiguous blocks of personal well-being time by reorganizing flexible events in their calendar.
+A webapp for helping learners visualize linear algebra operations for improving intuitive understanding and general enjoyment.
 
 ---
 
 ## 👥 Group Members / Contributors
-**Your Entry:**  
+
+
 | Name | Role | GitHub Username |
 |------|------|-----------------|
-| Alice Example | Project Manager / Developer | @alice-example |
-| Bob Example | Frontend Developer | @bob-example |
-| Carol Example | Backend Developer | @carol-example |
-| Dave Example | QA / Documentation | @dave-example |
+| Talon | Product Manager / Graphics | talon-svc |
+| Isaac | UI/UX Designer / HTML and CSS | i-peebles |
+| Wesley | Operations Engineer / Architecture and State Management | mistermeddler |
+| Arlen | Project Coordinator / Core Logic and QA | arlenhills |
 
-*(Include all team members with their primary roles.)*
 
 ---
 
 ## 🧭 Brief Background About the Project
-**Your Entry:**  
-> *(Example:)*  
-Modern life often fragments our days with meetings, alerts, and micro-tasks. **FlowSpace** helps users reclaim their time by analyzing their calendar and reorganizing flexible events to preserve long, uninterrupted periods of personal focus or rest.
 
-Your description should summarize:
-- The **problem** your app addresses  
-- The **target users**  
-- The **benefit/value** your solution provides  
+**Linear algebra is hard.** It makes strange new connections between algebraic and geometric concepts that many college students (ourselves included) find difficult to understand. We firmly believe that visual interaction with mathematical objects is a great way to gain intuition for them. Inspired by 3Blue1Brown and https://shad.io/MatVis/, this project will build on existing visualizations by adding direct matrix input, smooth animations, and transformation sequences. By interacting with the graph, students can build intuition for linear algebra and gain confidence as they continue learning.
 
 ---
 
 ## ⚙️ Current Features
-**Your Entry:**  
-> *(Example:)*  
-- Well-Being Block Optimizer — finds the longest contiguous free time each day  
-- Smart Re-Scheduling — recommends moving flexible events to protect downtime  
-- Balance Dashboard — visualizes work vs. personal time each week  
-- Reflection Prompts — short daily check-ins that improve future suggestions  
-- Notification System — gentle reminders to preserve your “flow blocks”
 
-List all features that are **currently implemented** or **in progress**.
+- Currently in the design stage
+
 
 ---
 
 ## 🧩 Planned Features / Future Work
-**Your Entry:**  
-> *(Example:)*  
-- Calendar sync (Google, Outlook, Apple)  
-- AI-assisted schedule optimization  
-- Mood trend visualizations  
-- Shared calendar support for households or teams
+
+### Core Features (MVP)
+
+The following features will be delivered by the end of the quarter.
+
+- **Matrix Input**
+  - An interface for the user to enter integers and decimal numbers into one or more 2x2 matrices to represent a linear transformation.
+- **Coordinate Plane Visualization**
+  - A coordinate plane to represent the transformation denoted by the matrix input, with draggable basis vectors providing an alternative input to number entry.
+- **Grid Animation**
+  - An “Animate” button that shows the given linear transformations smoothly applied one by one, with settings to show the transformation’s determinant and eigenvectors throughout the animation.
+
+### Stretch Goals
+
+The following features would enhance the application but may not be achieved within the
+quarter.
+
+- **Gauss-Jordan Elimination Demonstration**
+
+- **Pleasant Sounds and Animations**
+
+- **Additional Animated Interfaces**
+
+- **Three-Dimensional Matrices**
+
+- **Lesson Interface**
 
 ---
 
 ## 📅 Week-by-Week Plan
-*(This should align with your project’s real timeline — update each week’s goals.)*
+
 
 | **Week** | **Milestone / Deliverables** | **Owners** | **Evidence (PRs/Links/Demos)** |
 |-----------|------------------------------|-------------|--------------------------------|
-| 1 | Define functional requirements; set up repo | Alice, Bob | README.md, requirements doc |
-| 2 | Create wireframes + initial backend skeleton | Carol, Dave | `/design`, `/api` folders |
-| 3 | Implement Core Function A (calendar parser) | Team | Commit hash, screenshots |
-| 4 | Integrate dashboard + basic UI | Bob | Deployed demo |
-| 5 | Add rescheduling logic | Carol | Pull request #23 |
-| 6 | Refine algorithm, write tests | Dave | Test coverage report |
-| 7 | Add user reflections + notifications | Alice | Feature branch merge |
-| 8 | Final polish + presentation | Team | Video demo, final slides |
+| Oct 19–25 | Establish communication, set up the environment, and begin design. | Team | Pending |
+| Oct 26–Nov 1 | Lay out HTML, set up matrix input, and prototype the coordinate plane. | Isaac, Arlen, Talon | Pending |
+| Nov 2–8 | Finish matrix input and coordinate plane rendering. | Arlen, Talon | Pending |
+| Nov 9–15 | Add coordinate-plane transformation behavior and connect it to matrix input. | Wesley, Talon | Pending |
+| Nov 16–22 | Add draggable basis vectors and begin multiple-matrix input support. | Wesley, Arlen, Talon | Pending |
+| Nov 23–29 | Add Animate controls, determinant and eigenvector rendering, and sequential animation of multiple matrices to complete the MVP. Begin stretch goals if ahead. | Isaac, Talon | Pending |
+| Nov 30–Dec 6 | Finish stretch work as time allows, resolve remaining issues, test deployment, complete documentation, deploy, and submit. | Wesley, Arlen | Pending |
+| Dec 7–10 | Reserve time for unforeseen submission issues. | Team | Pending |
+
 
 ---
 
 ## 🧠 Definition of Done (DoD)
 A feature is **done** when:
-- Code is reviewed and merged into `main`  
-- All acceptance criteria are met  
-- Unit tests pass in CI/CD  
-- Demo shows functional feature without breaking existing functionality  
-- Documentation (README / inline comments) is up to date  
+- Code is reviewed by two members and merged into `main`
+- Has been reviewed by two members
+- Relevant tests pass
+- The feature can be demonstrated without breaking existing functionality
+- Related documentation, including this README, is up to date
 
 ---
 
 ## 💻 How to Run
 
-**Your Entry:**
-> *(Example: FlowSpace)*
+### Remote access during demo period.
 
-### 1. Clone Repository
-```
-git clone https://github.com/example-url/flowspace.git
-cd flowspace
-```
+The application will be publicly accessible through GitHub Pages. A link will be
+available when the project is deployed.
 
-### 2. Backend Setup (Python/Flask)
-```
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-flask run
-```
+### Local Setup (Planned -Subject to change)
 
-### 3. Frontend Setup (React)
-```
-cd client
-npm install
-npm start
-```
+The planned process for running the application locally is outlined below. Exact
+commands and the entry page will be confirmed once development begins.
+
+1. Install Node.js and npm.
+2. Clone this repository or download and extract its source files.
+3. Open the project folder in VS Code or your preferred editor.
+4. Run `npm install` from the project folder to install dependencies once the
+   project's package setup is available.
+5. Serve the project using VS Code Live Server or another local web server.
+6. Open the local URL provided by the server in your browser.
