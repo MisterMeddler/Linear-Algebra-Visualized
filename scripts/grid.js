@@ -25,8 +25,8 @@ export default function renderGrid(canvas) {
 // default viewport would be the center tile.
 //
 // This geometry motivates the formulas for drawing lines: Since (0, 0) is in the top left, the
-// lines must extend from `-canvasSize` to `2 * canvas` size, and the interval between grid lines
-// is `canvasSize / 10`.
+// lines must extend from `-canvasSize` to `2 * canvasSize`, and the interval between grid lines is
+// `canvasSize / 10`.
 
 /**
  * Render grid lines on a coordinate grid.
