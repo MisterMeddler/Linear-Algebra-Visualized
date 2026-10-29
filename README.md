@@ -27,7 +27,7 @@ A webapp for helping learners visualize linear algebra operations for improving 
 
 ## ⚙️ Current Features
 
-- Currently in the design stage
+- A static coordinate plane.
 
 
 ---
