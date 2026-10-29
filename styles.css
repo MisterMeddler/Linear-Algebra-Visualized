@@ -10,16 +10,18 @@ h1 {
   display: grid;
   grid-template-columns: repeat(2, 55px);
   gap: 6px;
+
   width: fit-content;
   padding: 10px;
-  margin-bottom: 20px;
   border-left: 2px solid;
   border-right: 2px solid;
+  margin-bottom: 20px;
 }
 
 .matrix input {
   width: 55px;
-  text-align: center;
   padding: 10px;
   box-sizing: border-box;
+
+  text-align: center;
 }
