@@ -1,7 +1,25 @@
 body {
-    background-color: lightgrey;
+  background-color: lightgrey;
 }
 
 h1 {
-    text-align: center;
+  text-align: center;
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 55px);
+  gap: 6px;
+  width: fit-content;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-left: 2px solid;
+  border-right: 2px solid;
+}
+
+.matrix input {
+  width: 55px;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
 }

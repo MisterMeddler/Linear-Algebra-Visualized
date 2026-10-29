@@ -2,33 +2,40 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <title>Linear Algebra Visualized</title>
-    <link href="styles.css" rel="stylesheet">
-    <script src="index.js" type="module"></script>
+  <meta charset="utf-8">
+  <title>Linear Algebra Visualized</title>
+  <link href="styles.css" rel="stylesheet">
+  <script src="index.js" type="module"></script>
 </head>
 
 <body>
-    <header>
-        <h1>Welcome to Linear Algebra Visualized</h1>
-    </header>
+  <header>
+    <h1>Welcome to Linear Algebra Visualized</h1>
+  </header>
 
-    <main>
-        <h2>Project Description</h2>
-        <p>This is where a brief description can go.</p>
+  <main>
+    <h2>Project Description</h2>
+    <p>This is where a brief description can go.</p>
     
-        <h2>Playground / Visualization</h2>
-        <p>This is where the matrix inputs and coordinate grid can go</p>
+    <h2>Playground / Visualization</h2>
+    <p>This is where the matrix inputs and coordinate grid can go</p>
 
-        <!-- Width and height must be odd for a center pixel to exist. -->
-        <canvas id="grid" width="401" height="401">Coordinate Plane</canvas>
+    <div class="matrix">
+      <input id="input1" type="text" placeholder="a" maxlength="15">
+      <input id="input2" type="text" placeholder="b" maxlength="15">
+      <input id="input3" type="text" placeholder="c" maxlength="15">
+      <input id="input4" type="text" placeholder="d" maxlength="15">
+    </div>
 
-        <h2>Warning!</h2>
-        <p>Everything on this page is subject to change!</p>
-    </main>
+    <!-- Width and height must be odd for a center pixel to exist. -->
+    <canvas id="grid" width="401" height="401">Coordinate Plane</canvas>
 
-    <footer>
-        <p>&copy; 2026 Linear Algebra Visualized</p>
-    </footer>
+    <h2>Warning!</h2>
+    <p>Everything on this page is subject to change!</p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Linear Algebra Visualized</p>
+  </footer>
 </body>
 </html>
