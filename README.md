@@ -108,3 +108,11 @@ commands and the entry page will be confirmed once development begins.
    project's package setup is available.
 5. Serve the project using VS Code Live Server or another local web server.
 6. Open the local URL provided by the server in your browser.
+
+### Running Tests
+
+Tests use Node's built-in test runner. Test files go in 'tests/' and are named '*.test.js'. Each source file should have its own test file.
+
+```
+npm test
+```
