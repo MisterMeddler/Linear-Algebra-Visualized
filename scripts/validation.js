@@ -16,14 +16,37 @@
  */ 
 const NUMBER_REGEX = /^-?(\d+\.?\d*|\.\d+)$/;
 
+// TEMPORARY! please review this range, 50 may be too much - Arlen 10/30
+export const MAX_VALUE = 50.0;
+export const MIN_VALUE = -50.0;
+
 /**
  * Parse the text from a matrix input field. Validates whether or not the entry is a valid number.
- * @param {string} entry 
+ * @param {string} entry The text entered by the user. 
  * @returns {{ value: number, error: null} | { value: null, error: string}}
- * The parsed number, or an error message if the text is not a valid entry.
+ * The parsed number, or an error message if the text is not a valid entry. { value, error }
  */
 export default function parseEntry(entry) {
-    let trimmed = entry.trim(); //clear out leading and trailing white space 
+    let trimmed = entry.trim();
 
-    return { value: Number(trimmed), error: null };
+    if (trimmed === '') {
+        return { value: null, error: 'Enter a number.'};
+    }
+
+    //if string fails the regex
+    if (!NUMBER_REGEX.test(trimmed)) {
+        return { value: null, error: '"' + trimmed + '" is not a valid number.'};
+    }
+
+    // Number() will succeed on valid entries, so before this point we hope to catch
+    // bad entries
+    let trimmedNumber = Number(trimmed);
+
+    //out of range check
+    if (trimmedNumber > MAX_VALUE || trimmedNumber < MIN_VALUE) {
+        return { value: null, error: '"' + trimmedNumber + 
+            '" is out of range [' + MIN_VALUE + ', ' + MAX_VALUE + ']'};
+    }
+
+    return { value: trimmedNumber, error: null };
 }
