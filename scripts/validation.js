@@ -1,8 +1,8 @@
 /** 
- * This regex pattern is a commonly used to validate numbers from strings.
- * Perfect for the problem we have. Not perfect for every kind of number
- * but we are looking for simple floating point or integer entries, within 
- * a valid range
+ * This regex pattern (or similar) are commonly used to validate numbers from strings.
+ * Perfect for the problem we have. Not perfect for every kind of number.
+ * But, we are looking for simple floating point or integer entries, within 
+ * a valid range so it's very nice.
  *
  * How to read the pattern:
  *   ^         Open the match. It must apply at the start of the text, so no "abc2.0"
