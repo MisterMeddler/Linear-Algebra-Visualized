@@ -1,0 +1,29 @@
+/** 
+ * This regex pattern is a commonly used to validate numbers from strings.
+ * Perfect for the problem we have. Not perfect for every kind of number
+ * but we are looking for simple floating point or integer entries, within 
+ * a valid range
+ *
+ * How to read the pattern:
+ *   ^         Open the match. It must apply at the start of the text, so no "abc2.0"
+ *   -?        An optional minus sign. The ? makes the piece before it optional.
+ *   ( | )     A group holding two options. The text must match one or the other.
+ *   \d+       First option: one or more digits, such as the "2" in "2.75".
+ *   \.?       A decimal point, which is optional. The \ is for literal . character.
+ *   \d*       Zero or more digits after the decimal point, which allows both "2.75" and "5.".
+ *   \.\d+     Second option: a decimal point followed by one or more digits, such as ".5".
+ *   $         Close the match, must reach the end of the text, so "2.0abc" is rejected.
+ */ 
+const NUMBER_REGEX = /^-?(\d+\.?\d*|\.\d+)$/;
+
+/**
+ * Parse the text from a matrix input field. Validates whether or not the entry is a valid number.
+ * @param {string} text 
+ * @returns {{ value: number, error: null} | { value: null, error: string}}
+ * The parsed number, or an error message if the text is not a valid entry.
+ */
+export default function parseEntry(text) {
+
+
+    return { value: null, error: "temporary"}
+}
