@@ -18,12 +18,12 @@ const NUMBER_REGEX = /^-?(\d+\.?\d*|\.\d+)$/;
 
 /**
  * Parse the text from a matrix input field. Validates whether or not the entry is a valid number.
- * @param {string} text 
+ * @param {string} entry 
  * @returns {{ value: number, error: null} | { value: null, error: string}}
  * The parsed number, or an error message if the text is not a valid entry.
  */
-export default function parseEntry(text) {
+export default function parseEntry(entry) {
+    let trimmed = entry.trim(); //clear out leading and trailing white space 
 
-
-    return { value: null, error: "temporary"}
+    return { value: Number(trimmed), error: null };
 }
