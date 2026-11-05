@@ -1,5 +1,11 @@
 {
-  "devDependencies": {
-    "mathjs": "^15.2.0"
-  }
+    "name": "linear-algebra-visualized",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test"
+    },
+    "devDependencies": {
+        "mathjs": "^15.2.0"
+    }
 }
