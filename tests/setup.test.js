@@ -1,6 +1,6 @@
 import assert from 'assert';
 import { test } from 'node:test';
-import renderGrid from '../scripts/grid.js'
+import { renderGrid } from '../scripts/grid.js'
 
 test('is renderGrid a function', () => {
     assert.strictEqual(typeof renderGrid, 'function');

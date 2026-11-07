@@ -5,6 +5,18 @@
   <meta charset="utf-8">
   <title>Linear Algebra Visualized</title>
   <link href="styles.css" rel="stylesheet">
+
+  <!--
+    Import the mathjs npm package.
+
+    Typical Node dependency management doesn't work for client-side code. This `<script>` element
+    exposes mathjs's `math` object to the rest of the codebase.
+
+    Note: mathjs is still a development dependency in `package.json` because it is used for type
+    checking. See `types/math.d.ts` for more details about that.
+  -->
+  <script src="https://unpkg.com/mathjs@15.2.0/lib/browser/math.js"></script>
+
   <script src="index.js" type="module"></script>
 </head>
 

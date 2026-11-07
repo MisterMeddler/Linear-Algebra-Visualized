@@ -1,5 +1,8 @@
-import renderGrid from './scripts/grid.js';
+import { renderGrid } from './scripts/grid.js';
 
 let gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
 
-renderGrid(gridElement);
+renderGrid(gridElement, math.matrix([
+  [1, 0],
+  [0, 1]
+]));
