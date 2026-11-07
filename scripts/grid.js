@@ -39,14 +39,6 @@ function renderGrid(canvas, basis_matrix) {
   renderAxes(context, pixelsPerUnit, extent);
 }
 
-// All rendering functions assume a 30x30 grid. The default viewport is on the interval [-5, 5],
-// while the entire grid is on the interval [-15, 15]. If the entire grid were a 3x3 square, the
-// default viewport would be the center tile.
-//
-// This geometry motivates the formulas for drawing lines: Since (0, 0) is in the top left, the
-// lines must extend from `-canvasSize` to `2 * canvasSize`, and the interval between grid lines is
-// `canvasSize / 10`.
-
 /**
  * Render grid lines on a coordinate grid.
  * @param {CanvasRenderingContext2D} context The context on which to render the grid lines.
