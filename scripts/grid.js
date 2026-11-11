@@ -133,9 +133,9 @@ function renderVector(context, pixelsPerUnit, vector, line_color) {
   context.beginPath();
 
   // the distance from the base to the tip of the arrowhead
-  const arrowLength = 10;
+  const arrowheadLength = 10;
   // the distance between the back corners of the arrowhead
-  const arrowWidth = 10;
+  const arrowheadWidth = 10;
 
   const x = vector.get([0, 0]);
   const y = vector.get([1, 0]);
@@ -143,24 +143,35 @@ function renderVector(context, pixelsPerUnit, vector, line_color) {
   const sin = y / magnitude;
   const cos = x / magnitude;
 
+  // the tip of the arrowhead
+  const arrowheadTipX = x * pixelsPerUnit;
+  const arrowheadTipY = y * pixelsPerUnit;
+
   // the point where the line meets the base of the arrowhead
-  const arrowheadBaseX = x * pixelsPerUnit - arrowLength * cos;
-  const arrowheadBaseY = y * pixelsPerUnit - arrowLength * sin;
+  // strategy:
+  // - start at the arrowhead tip
+  // - walk backwards in each direction by subtracting the arrowhead's length, projected onto the 
+  //   correct axis with cos or sin
+  const arrowheadBaseX = arrowheadTipX - arrowheadLength * cos;
+  const arrowheadBaseY = arrowheadTipY - arrowheadLength * sin;
 
   // the offset from the arrowhead base to one of its back corners
-  const arrowOffsetX = arrowWidth / 2 * sin;
-  const arrowOffsetY = -arrowWidth / 2 * cos;
+  // strategy:
+  // - rotate 90 degrees by moving positively in one direction and negatively in the other
+  // - scale by half of the arrowhead width since the offset will be applied in both directions
+  const arrowCornerOffsetX = (arrowheadWidth / 2) * sin;
+  const arrowCornerOffsetY = -(arrowheadWidth / 2) * cos;
 
   // the origin
   context.moveTo(0, 0);
   // the arrowhead base
   context.lineTo(arrowheadBaseX, arrowheadBaseY);
   // one of the arrow's back corners
-  context.lineTo(arrowheadBaseX + arrowOffsetX, arrowheadBaseY + arrowOffsetY);
+  context.lineTo(arrowheadBaseX + arrowCornerOffsetX, arrowheadBaseY + arrowCornerOffsetY);
   // the tip of the arrowhead
-  context.lineTo(x * pixelsPerUnit, y * pixelsPerUnit);
+  context.lineTo(arrowheadTipX, arrowheadTipY);
   // the other back corner
-  context.lineTo(arrowheadBaseX - arrowOffsetX, arrowheadBaseY - arrowOffsetY);
+  context.lineTo(arrowheadBaseX - arrowCornerOffsetX, arrowheadBaseY - arrowCornerOffsetY);
   // the arrowhead base
   context.lineTo(arrowheadBaseX, arrowheadBaseY);
 
