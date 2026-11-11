@@ -6,8 +6,9 @@ import { identityMatrix } from './math.js';
  * Render a coordinate grid on the given `<canvas>` element with the given basis matrix.
  * @param {HTMLCanvasElement} canvas The `<canvas>` element on which to render the grid.
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
- */
-function renderGrid(canvas, basis_matrix) {
+ * @param {boolean} showDeterminant Whether to show a parallelogram representing the determinant.
+*/
+function renderGrid(canvas, basis_matrix, showDeterminant) {
   // Get the `<canvas>` element's context, which is necessary for drawing on it.
   const context = canvas.getContext('2d');
   if (context === null) {
@@ -38,6 +39,10 @@ function renderGrid(canvas, basis_matrix) {
   renderGridLines(context, pixelsPerUnit, extent, identityMatrix(), 1, 'gray');
   // basis grid lines
   renderGridLines(context, pixelsPerUnit, extent, basis_matrix, 2, 'dodgerblue');
+  // determinant
+  if (showDeterminant) {
+    renderDeterminant(context, pixelsPerUnit, basis_matrix);
+  }
   // axes
   renderAxes(context, pixelsPerUnit, extent);
   // j-hat
@@ -90,6 +95,47 @@ function renderGridLines(context, pixelsPerUnit, extent, basis_matrix, line_widt
     context.lineTo(to.get([0, 0]), to.get([1, 0]));
   }
 
+  context.stroke();
+}
+
+/**
+ * Render a parallelogram representing the determinant of the given basis matrix.
+ * @param {CanvasRenderingContext2D} context The context on which to render the determinant.
+ * @param {number} pixelsPerUnit The number of canvas pixels per unit in the coordinate space.
+ * @param {Matrix} basis_matrix The basis matrix whose determinant to render.
+ */
+function renderDeterminant(context, pixelsPerUnit, basis_matrix) {
+  const determinant = math.det(basis_matrix);
+
+  if (math.abs(determinant) < 0.001) {
+    return;
+  }
+
+  const negative = math.det(basis_matrix) < 0;
+
+  // style
+  context.lineWidth = 3;
+  context.strokeStyle = negative ? 'darkviolet' : 'darkorange';
+  context.fillStyle = negative ? 'plum' : 'gold';
+
+  context.beginPath();
+
+  // the x- and y-components of i-hat
+  const ix = basis_matrix.get([0, 0]) * pixelsPerUnit;
+  const iy = basis_matrix.get([1, 0]) * pixelsPerUnit;
+
+  // the x- and y-components of j-hat
+  const jx = basis_matrix.get([0, 1]) * pixelsPerUnit;
+  const jy = basis_matrix.get([1, 1]) * pixelsPerUnit;
+
+  // the four corners of the parallelogram
+  context.moveTo(0, 0);
+  context.lineTo(ix, iy);
+  context.lineTo(ix + jx, iy + jy);
+  context.lineTo(jx, jy);
+  context.closePath();
+
+  context.fill();
   context.stroke();
 }
 
