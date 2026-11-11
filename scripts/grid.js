@@ -119,7 +119,7 @@ function renderAxes(context, pixelsPerUnit, extent) {
 
 /**
  * Render a vector from the origin to the given point on a coordinate grid.
- * @param {CanvasRenderingContext2D} context The context on which to render the axes.
+ * @param {CanvasRenderingContext2D} context The context on which to render the vector.
  * @param {number} pixelsPerUnit The number of canvas pixels per unit in the coordinate space.
  * @param {Matrix} vector A 2-dimensional column vector.
  * @param {string} line_color The color of the vector.
