@@ -22,28 +22,69 @@
 
 <body>
   <header>
-    <h1>Welcome to Linear Algebra Visualized</h1>
+    <nav>
+    <h1>Linear Algebra Visualized</h1>
+    </nav>
   </header>
 
   <main>
     <h2>Project Description</h2>
     <p>This is where a brief description can go.</p>
+
+    <h2>Warning!</h2>
+    <p>Everything on this page is subject to change!</p>
     
     <h2>Playground / Visualization</h2>
     <p>This is where the matrix inputs and coordinate grid can go</p>
 
-    <div class="matrix">
-      <input id="input1" type="text" placeholder="a" maxlength="15">
-      <input id="input2" type="text" placeholder="b" maxlength="15">
-      <input id="input3" type="text" placeholder="c" maxlength="15">
-      <input id="input4" type="text" placeholder="d" maxlength="15">
-    </div>
+    <!-- Parent container for the matrix inputs and grid-->
+    <section class="matrix-container">
 
-    <!-- Width and height must be odd for a center pixel to exist. -->
-    <canvas id="grid" width="401" height="401">Coordinate Plane</canvas>
+      <div class="matrix-list">
+        <!-- Three matrices with unique id -->
 
-    <h2>Warning!</h2>
-    <p>Everything on this page is subject to change!</p>
+        <div class="matrix" id="matrix-one">
+          <input class="matrix-input" type="text" placeholder="a" maxlength="15">
+          <input class="matrix-input" placeholder="b" maxlength="15">
+          <input class="matrix-input" placeholder="c" maxlength="15">
+          <input class="matrix-input" placeholder="d" maxlength="15">
+        </div>
+
+       <div class="matrix" id="matrix-two">
+          <input class="matrix-input" type="text" placeholder="a" maxlength="15">
+          <input class="matrix-input" placeholder="b" maxlength="15">
+          <input class="matrix-input" placeholder="c" maxlength="15">
+          <input class="matrix-input" placeholder="d" maxlength="15">
+        </div>
+
+        <div class="matrix" id="matrix-three">
+          <input class="matrix-input" type="text" placeholder="a" maxlength="15">
+          <input class="matrix-input" placeholder="b" maxlength="15">
+          <input class="matrix-input" placeholder="c" maxlength="15">
+          <input class="matrix-input" placeholder="d" maxlength="15">
+        </div>
+
+      </div>
+
+      <div class="canvas-container">
+      
+        <!-- Width and height must be odd for a center pixel to exist. -->
+        <canvas id="grid" width="401" height="401">Coordinate Plane</canvas>
+
+        <!-- Parent container for animation controls-->
+        <section class="canvas-controls">
+
+          <!-- Example dummy buttons -->
+          <button id="animate-btn">Animate</button>
+          <button id="eigenvectors-btn">Eigenvectors</button>
+          <button id="eigenvalues-btn">Eigenvalues</button>
+          <button id="reset-btn">Reset</button>
+
+        </section>
+      </div>
+
+    </section>
+
   </main>
 
   <footer>
