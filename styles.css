@@ -1,27 +1,258 @@
+/*
+  Color List:
+  All colors/shades used throughout the webpage are listed below
+  and used throughout the webpage for consistent styling.
+
+*/
+:root {
+  --background: #FDFBF7;
+  --surface: #F7F1E8;
+  --accent: #D1B28F;
+  --accent-dark: #A66F52;
+  --text: #594638;
+  --text-muted:#776B60;
+  --border: #E5D8C7;
+}
+
+/*
+  General webpage layout:
+  Sets the general page appearance and keeps the footer at the bottom
+  of the page when main content does not naturally fill up the page.
+  main{} expands the main body and pushes footer to the bottom.
+
+*/
 body {
-  background-color: lightgrey;
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100vh;
+
+  background-color: var(--background);
+  color: var(--text);
+
 }
 
-h1 {
-  text-align: center;
+main {
+  flex: 1;
 }
 
+/*
+  Adds styles to the header and page titles.
+
+*/
+header {
+  border-bottom: 2px solid var(--border);
+}
+
+h1, h2 {
+  text-align: left;
+  color: var(--text);
+}
+
+/*
+  Matrix playground layout:
+  Acts as the parent flexbox and contains both matrix inputs flexbox and 
+  canvas coordinate grid flexbox.
+
+*/
+.matrix-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 30px;
+}
+
+/*
+  Matrix List:
+  This flexbox arranges/contains the individual matricies for the grid.
+
+*/
+.matrix-list {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/*
+  Individual Matix:
+  Makes a 2x2 grid with input fields. Uses pseudo-elements to create the
+  bracket visuals [ ] that contains the inputs.
+
+*/
 .matrix {
   display: grid;
   grid-template-columns: repeat(2, 55px);
-  gap: 6px;
+  /*
+  This relative position links to the left/right brackets made with absolute positioning
+  */
+  position: relative; 
 
   width: fit-content;
   padding: 10px;
-  border-left: 2px solid;
-  border-right: 2px solid;
   margin-bottom: 20px;
+  border: none;
+
+  gap: 6px;
+  background-color: var(--surface);
 }
 
+/*
+  Left/Right Matrix Brackets:
+  Uses pseudo-elements and absolute positions to match the height of the matrix containers
+  and represents a [ ] matrix.
+  Both left/right brackets have matching styling.
+
+  --------- AI NOTICE ---------
+  AI was used in the creation/setup of the left and right brackets to hold the matrix inputs.
+
+*/
+
+/* Left bracket */
+.matrix::before {
+  content: "";
+  /*
+  This Left bracket with absolute positioning is linked to the matrix using its relative position
+  */
+  position: absolute;
+
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+
+  border-left: 2px solid black;
+  border-top: 2px solid black;
+  border-bottom: 2px solid black;
+  border-color: var(--accent-dark);
+}
+
+/* Right bracket */
+.matrix::after {
+  content: "";
+  /*
+  This right bracket with absolute positioning is linked to the matrix using its relative position
+  */
+  position: absolute;
+
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+
+  border-right: 2px solid black;
+  border-top: 2px solid black;
+  border-bottom: 2px solid black;
+  border-color: var(--accent-dark);
+}
+
+/*
+  Matrix Input Fields:
+  Sets and Controls the dimensions and style of each individual
+  matrix input.
+  
+*/
 .matrix input {
+  box-sizing: border-box;
   width: 55px;
   padding: 10px;
-  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 4px;
 
   text-align: center;
+
+  background-color: #FFFCF7;
+  color: var(--text);
+}
+
+/*
+  Canvas & Coordinate Grid:
+  Sets the canvas display size while keeping the square
+  aspect ratio.
+
+*/
+#grid {
+  display: block;
+
+  width: 401px;
+  max-width: 100%;
+  height: auto;
+
+  aspect-ratio: 1 / 1;
+}
+
+/*
+  Canvas Container:
+  Groups the grid and its controls together inside of a vertically aligned flexbox.
+
+*/
+.canvas-container {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+
+  width: fit-content;
+
+  align-items: stretch;
+  gap: 10px;
+}
+
+/*
+  Canvas Controls:
+  Orgainzes grid buttons beneath the coordinate grid, buttons will wrap if needed.
+
+*/
+.canvas-controls {
+  display: flex;
+  flex-wrap: wrap;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  gap: 8px;
+}
+
+/*
+  Buttons:
+  Adds styling to the canvas buttons
+
+*/
+.canvas-controls button {
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/*
+  Button Hover:
+  Adds a visual feeback of your mouse hovering over a button.
+
+*/
+.canvas-controls button:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+/*
+  Footer:
+  Seperates footer from the main body and adds styling.
+
+*/
+footer {
+  padding: 10px 0;
+  border-top: 2px solid var(--border);
+  
+  color: var(--text-muted);
 }
