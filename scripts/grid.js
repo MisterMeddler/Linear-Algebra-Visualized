@@ -6,8 +6,9 @@ import { identityMatrix } from './math.js';
  * Render a coordinate grid on the given `<canvas>` element with the given basis matrix.
  * @param {HTMLCanvasElement} canvas The `<canvas>` element on which to render the grid.
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
+ * @param {Matrix | null} previousMatrix The previous matrix 
  */
-function renderGrid(canvas, basis_matrix) {
+function renderGrid(canvas, basis_matrix, previousMatrix = null) {
   // Get the `<canvas>` element's context, which is necessary for drawing on it.
   const context = canvas.getContext('2d');
   if (context === null) {
@@ -19,6 +20,10 @@ function renderGrid(canvas, basis_matrix) {
   // For now, the canvas must be square. This can adjust in the future if desired.
   console.assert(canvas.width === canvas.height);
   const canvasSize = canvas.width;
+
+  // Clear the old drawing 
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  context.clearRect(0, 0, canvas.width, canvas.height);
 
   // Transform the `<canvas>` element's coordinate space to align with the visible coordinate
   // system. The translation moves the origin to the center of the canvas, and the scale inverts
@@ -35,6 +40,9 @@ function renderGrid(canvas, basis_matrix) {
   // Render the grid elements in order. Later elements are drawn on top of earlier elements.
 
   renderGridLines(context, pixelsPerUnit, extent, identityMatrix(), 1, 'gray');
+  if (previousMatrix !== null) {
+    renderGridLines(context, pixelsPerUnit, extent, previousMatrix, 2, 'rgba(255, 105, 180, 0.25)');
+  }
   renderGridLines(context, pixelsPerUnit, extent, basis_matrix, 2, 'dodgerblue');
   renderAxes(context, pixelsPerUnit, extent);
 }

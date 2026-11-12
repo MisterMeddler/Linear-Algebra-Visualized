@@ -38,6 +38,9 @@
       <input id="input3" type="text" placeholder="c" maxlength="15">
       <input id="input4" type="text" placeholder="d" maxlength="15">
     </div>
+    <button id="refresh-matrix" type="button">Refresh</button> Mostly a placebo but might help if something hangs
+    <button id="toggle-previous-matrix" type="button" aria-pressed="false">Previous matrix: off</button>
+    <p id="matrix-input-error" role="status" aria-live="polite"></p>
 
     <!-- Width and height must be odd for a center pixel to exist. -->
     <canvas id="grid" width="401" height="401">Coordinate Plane</canvas>
