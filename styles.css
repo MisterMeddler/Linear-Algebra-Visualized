@@ -63,7 +63,7 @@ h1, h2 {
   width: 100%;
 
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-evenly;
   gap: 30px;
 }
 
@@ -74,7 +74,7 @@ h1, h2 {
 */
 .matrix-list {
   display: flex;
-
+  flex-direction: column;
   flex: 0 1 auto;
 
   align-items: center;
@@ -91,7 +91,10 @@ h1, h2 {
 .matrix {
   display: grid;
   grid-template-columns: repeat(2, 55px);
-  position: relative;
+  /*
+  This relative position links to the left/right brackets made with absolute positioning
+  */
+  position: relative; 
 
   width: fit-content;
   padding: 10px;
@@ -116,6 +119,9 @@ h1, h2 {
 /* Left bracket */
 .matrix::before {
   content: "";
+  /*
+  This Left bracket with absolute positioning is linked to the matrix using its relative position
+  */
   position: absolute;
 
   left: 0;
@@ -132,6 +138,9 @@ h1, h2 {
 /* Right bracket */
 .matrix::after {
   content: "";
+  /*
+  This right bracket with absolute positioning is linked to the matrix using its relative position
+  */
   position: absolute;
 
   right: 0;
