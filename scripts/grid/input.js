@@ -85,6 +85,7 @@ function onGridPointermove(ev) {
   inputMatrix.set([1, selectedColumn], pointerY);
 
   renderGrid(gridElement, inputMatrices[activeInputMatrixIndex], true);
+  gridElement.dispatchEvent(new Event('matrixchange'));
 }
 
 /**
