@@ -27,8 +27,8 @@ A webapp for helping learners visualize linear algebra operations for improving 
 
 ## ⚙️ Current Features
 
-- A static coordinate plane that can render any 2x2 basis matrix with basis
-  vectors and gridlines.
+- A static coordinate plane that can render any 2x2 basis matrix, including its
+  gridlines, basis vectors, and determinant.
 
 
 ---
