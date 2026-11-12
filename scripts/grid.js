@@ -34,9 +34,16 @@ function renderGrid(canvas, basis_matrix) {
 
   // Render the grid elements in order. Later elements are drawn on top of earlier elements.
 
+  // identity grid lines for reference
   renderGridLines(context, pixelsPerUnit, extent, identityMatrix(), 1, 'gray');
+  // basis grid lines
   renderGridLines(context, pixelsPerUnit, extent, basis_matrix, 2, 'dodgerblue');
+  // axes
   renderAxes(context, pixelsPerUnit, extent);
+  // j-hat
+  renderVector(context, pixelsPerUnit, math.column(basis_matrix, 1), 'limegreen');
+  // i-hat
+  renderVector(context, pixelsPerUnit, math.column(basis_matrix, 0), 'red');
 }
 
 /**
@@ -107,6 +114,68 @@ function renderAxes(context, pixelsPerUnit, extent) {
   context.moveTo(0, -extent * pixelsPerUnit);
   context.lineTo(0, extent * pixelsPerUnit);
 
+  context.stroke();
+}
+
+/**
+ * Render a vector from the origin to the given point on a coordinate grid.
+ * @param {CanvasRenderingContext2D} context The context on which to render the vector.
+ * @param {number} pixelsPerUnit The number of canvas pixels per unit in the coordinate space.
+ * @param {Matrix} vector A 2-dimensional column vector.
+ * @param {string} line_color The color of the vector.
+ */
+function renderVector(context, pixelsPerUnit, vector, line_color) {
+  // style
+  context.lineWidth = 3;
+  context.strokeStyle = line_color;
+  context.fillStyle = line_color;
+
+  context.beginPath();
+
+  // the distance from the base to the tip of the arrowhead
+  const arrowheadLength = 10;
+  // the distance between the back corners of the arrowhead
+  const arrowheadWidth = 10;
+
+  const x = vector.get([0, 0]);
+  const y = vector.get([1, 0]);
+  const magnitude = /** @type {number} */ (math.norm([x, y]));
+  const sin = y / magnitude;
+  const cos = x / magnitude;
+
+  // the tip of the arrowhead
+  const arrowheadTipX = x * pixelsPerUnit;
+  const arrowheadTipY = y * pixelsPerUnit;
+
+  // the point where the line meets the base of the arrowhead
+  // strategy:
+  // - start at the arrowhead tip
+  // - walk backwards in each direction by subtracting the arrowhead's length, projected onto the 
+  //   correct axis with cos or sin
+  const arrowheadBaseX = arrowheadTipX - arrowheadLength * cos;
+  const arrowheadBaseY = arrowheadTipY - arrowheadLength * sin;
+
+  // the offset from the arrowhead base to one of its back corners
+  // strategy:
+  // - rotate 90 degrees by moving positively in one direction and negatively in the other
+  // - scale by half of the arrowhead width since the offset will be applied in both directions
+  const arrowCornerOffsetX = (arrowheadWidth / 2) * sin;
+  const arrowCornerOffsetY = -(arrowheadWidth / 2) * cos;
+
+  // the origin
+  context.moveTo(0, 0);
+  // the arrowhead base
+  context.lineTo(arrowheadBaseX, arrowheadBaseY);
+  // one of the arrow's back corners
+  context.lineTo(arrowheadBaseX + arrowCornerOffsetX, arrowheadBaseY + arrowCornerOffsetY);
+  // the tip of the arrowhead
+  context.lineTo(arrowheadTipX, arrowheadTipY);
+  // the other back corner
+  context.lineTo(arrowheadBaseX - arrowCornerOffsetX, arrowheadBaseY - arrowCornerOffsetY);
+  // the arrowhead base
+  context.lineTo(arrowheadBaseX, arrowheadBaseY);
+
+  context.fill();
   context.stroke();
 }
 
