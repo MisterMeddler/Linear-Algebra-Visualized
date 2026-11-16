@@ -17,8 +17,8 @@
 const NUMBER_REGEX = /^-?(\d+\.?\d*|\.\d+)$/;
 
 // TEMPORARY! please review this range, 50 may be too much - Arlen 10/30
-export const MAX_VALUE = 50.0;
-export const MIN_VALUE = -50.0;
+export const MAX_VALUE = 5.0;
+export const MIN_VALUE = -5.0;
 
 /**
  * Parse the text from a matrix input field. Validates whether or not the entry is a valid number.
