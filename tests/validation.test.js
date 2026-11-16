@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import parseEntry, { MAX_VALUE, MIN_VALUE } from '../scripts/validation.js';
+import { parseEntry, MAX_VALUE, MIN_VALUE } from '../scripts/validation.js';
 
 // Test cases --------------------------------------------------------
 
 // Valid entries: pairs of [entry, expected value]
 /** @type {[string, number][]} */
-let validEntries = [
+const validEntries = [
   ['0', 0],                              // zero
   ['3', 3],                              // positive integer
   ['-3', -3],                            // negative integer
@@ -23,7 +23,7 @@ let validEntries = [
 
 // Invalid entries: blank, not a number, or a number format we don't accept
 /** @type {string[]} */
-let invalidEntries = [
+const invalidEntries = [
   '',             // empty
   '   ',          // only spaces
   'abc',          // letters
@@ -47,31 +47,31 @@ let invalidEntries = [
 
 // Out-of-range entries: valid numbers just outside [MIN_VALUE, MAX_VALUE]
 /** @type {string[]} */
-let outOfRangeEntries = [
+const outOfRangeEntries = [
   (MAX_VALUE + 1).toString(),    // just above the range
   (MIN_VALUE - 1).toString()     // just below the range
 ];
 
 // Tests ---------------------------------------------------------------
 
-for (let [entry, expected] of validEntries) {
+for (const [entry, expected] of validEntries) {
   test('parseEntry accepts "' + entry + '"', () => {
     assert.deepEqual(parseEntry(entry), { value: expected, error: null });
   });
 }
 
 // the value should be null, and the error message should not be null
-for (let entry of invalidEntries) {
+for (const entry of invalidEntries) {
   test('parseEntry rejects "' + entry + '"', () => {
-    let result = parseEntry(entry);
+    const result = parseEntry(entry);
     assert.equal(result.value, null);
     assert.notEqual(result.error, null);
   });
 }
 
-for (let entry of outOfRangeEntries) {
+for (const entry of outOfRangeEntries) {
   test('parseEntry rejects "' + entry + '"', () => {
-    let result = parseEntry(entry);
+    const result = parseEntry(entry);
     assert.equal(result.value, null);
     assert.notEqual(result.error, null);
   });

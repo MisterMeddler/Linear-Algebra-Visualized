@@ -26,8 +26,8 @@ const MIN_VALUE = -5.0;
  * @returns {{ value: number, error: null} | { value: null, error: string}}
  * The parsed number, or an error message if the text is not a valid entry. { value, error }
  */
-export default function parseEntry(entry) {
-  let trimmed = entry.trim();
+function parseEntry(entry) {
+  const trimmed = entry.trim();
 
   if (trimmed === '') {
     return { value: null, error: 'Enter a number.'};
@@ -40,7 +40,7 @@ export default function parseEntry(entry) {
 
   // Number() will succeed on valid entries, so before this point we hope to catch
   // bad entries
-  let trimmedNumber = Number(trimmed);
+  const trimmedNumber = Number(trimmed);
 
   //out of range check
   if (trimmedNumber > MAX_VALUE || trimmedNumber < MIN_VALUE) {
