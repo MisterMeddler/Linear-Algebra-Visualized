@@ -16,7 +16,7 @@
  */ 
 const NUMBER_REGEX = /^-?(\d+\.?\d*|\.\d+)$/;
 
-// TEMPORARY! please review this range, 50 may be too much - Arlen 10/30
+// Matches the visible grid, which shows [-5, 5] on each axis.
 const MAX_VALUE = 5.0;
 const MIN_VALUE = -5.0;
 
