@@ -27,26 +27,26 @@ export const MIN_VALUE = -50.0;
  * The parsed number, or an error message if the text is not a valid entry. { value, error }
  */
 export default function parseEntry(entry) {
-    let trimmed = entry.trim();
+  let trimmed = entry.trim();
 
-    if (trimmed === '') {
-        return { value: null, error: 'Enter a number.'};
-    }
+  if (trimmed === '') {
+    return { value: null, error: 'Enter a number.'};
+  }
 
-    //if string fails the regex
-    if (!NUMBER_REGEX.test(trimmed)) {
-        return { value: null, error: '"' + trimmed + '" is not a valid number.'};
-    }
+  //if string fails the regex
+  if (!NUMBER_REGEX.test(trimmed)) {
+    return { value: null, error: '"' + trimmed + '" is not a valid number.'};
+  }
 
-    // Number() will succeed on valid entries, so before this point we hope to catch
-    // bad entries
-    let trimmedNumber = Number(trimmed);
+  // Number() will succeed on valid entries, so before this point we hope to catch
+  // bad entries
+  let trimmedNumber = Number(trimmed);
 
-    //out of range check
-    if (trimmedNumber > MAX_VALUE || trimmedNumber < MIN_VALUE) {
-        return { value: null, error: '"' + trimmedNumber + 
-            '" is out of range [' + MIN_VALUE + ', ' + MAX_VALUE + ']'};
-    }
+  //out of range check
+  if (trimmedNumber > MAX_VALUE || trimmedNumber < MIN_VALUE) {
+    return { value: null, error: '"' + trimmedNumber + 
+      '" is out of range [' + MIN_VALUE + ', ' + MAX_VALUE + ']'};
+  }
 
-    return { value: trimmedNumber, error: null };
+  return { value: trimmedNumber, error: null };
 }
