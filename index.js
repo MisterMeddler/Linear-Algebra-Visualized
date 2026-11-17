@@ -1,6 +1,18 @@
-import { renderGrid } from './scripts/grid.js';
+import { onGridPointerdown, onGridLostpointercapture } from './scripts/grid/input.js';
+import { renderGrid } from './scripts/grid/render.js';
 
-let gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
+// HTML Elements
+
+const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
+
+
+// Event Listeners
+
+gridElement.addEventListener('pointerdown', onGridPointerdown);
+gridElement.addEventListener('lostpointercapture', onGridLostpointercapture);
+
+
+// Visible Setup
 
 renderGrid(
   gridElement, 
@@ -10,3 +22,5 @@ renderGrid(
   ]),
   true,
 );
+
+export { gridElement };
