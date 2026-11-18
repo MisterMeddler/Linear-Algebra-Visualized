@@ -1,6 +1,6 @@
 /** @import { Matrix } from 'mathjs' */
 
-import { identityMatrix } from './math.js';
+import { identityMatrix, realEigenvectors } from './math.js';
 import { ZERO_TOLERANCE } from './constants.js';
 
 /**
@@ -8,8 +8,9 @@ import { ZERO_TOLERANCE } from './constants.js';
  * @param {HTMLCanvasElement} canvas The `<canvas>` element on which to render the grid.
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
  * @param {boolean} showDeterminant Whether to show a parallelogram representing the determinant.
+ * @param {boolean} showEigenvectors Whether to show lines along the real eigenvectors.
 */
-function renderGrid(canvas, basis_matrix, showDeterminant) {
+function renderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) {
   // Get the `<canvas>` element's context, which is necessary for drawing on it.
   const context = canvas.getContext('2d');
   if (context === null) {
@@ -43,6 +44,10 @@ function renderGrid(canvas, basis_matrix, showDeterminant) {
   // determinant
   if (showDeterminant) {
     renderDeterminant(context, pixelsPerUnit, basis_matrix);
+  }
+  //eigenvectors
+  if (showEigenvectors) {
+    renderEigenvectors(context, pixelsPerUnit, extent, basis_matrix);
   }
   // axes
   renderAxes(context, pixelsPerUnit, extent);
@@ -138,6 +143,41 @@ function renderDeterminant(context, pixelsPerUnit, basis_matrix) {
 
   context.fill();
   context.stroke();
+}
+
+/**
+ * Render a line through the origin along each real eigenvector of the given basis matrix.
+ * @param {CanvasRenderingContext2D} context The context on which to render the determinant.
+ * @param {number} pixelsPerUnit The number of canvas pixels per unit in the coordinate space.
+ * @param {number} extent How many units to display in every direction.
+ * @param {Matrix} basis_matrix The basis matrix whose determinant to render.
+ */
+function renderEigenvectors(context, pixelsPerUnit, extent, basis_matrix) {
+  // style
+  context.lineWidth = 5;
+  context.strokeStyle = 'deeppink';
+  context.setLineDash([10, 5]);
+
+  context.beginPath();
+
+  for (const { vector } of realEigenvectors(basis_matrix)) {
+    // how far to go from the origin, in pixels, to reach past the edge of the grid
+    const length = extent * pixelsPerUnit;
+
+    //the x and y components of the eigenvector, stretched to that length
+    const x = vector.get([0]) * length;
+    const y = vector.get([1]) * length;
+
+    // a line from one side of the grid to the other through the origin
+    context.moveTo(-x, -y);
+    context.lineTo(x, y);
+  }
+
+  // draw it all now
+  context.stroke();
+
+  // turn dashes back off because it's like a toggle?!?
+  context.setLineDash([]);
 }
 
 /**
