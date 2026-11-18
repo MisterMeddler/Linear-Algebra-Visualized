@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { identityMatrix, isScalingMatrix } from '../scripts/math.js';
+import { identityMatrix, isScalingMatrix, realEigenvectors } from '../scripts/math.js';
 import { ZERO_TOLERANCE } from '../scripts/constants.js';
 
 test('identityMatrix returns the 2x2 identity matrix', () => { 
@@ -30,16 +30,46 @@ const otherMatrices = [
   [[1, ZERO_TOLERANCE * 2], [0, 1]]   // ZERO_TOLERANCE check, should resolve to more than 0
 ];
 
+// Eigenvector cases: pairs of [matrix, expected number of real eigenvectors]
+/** @type {[number[][], number][]} */
+const eigenvectorCases = [
+  [[[2, 1], [1, 2]], 2],      // two lines, along (1, 1) and (1, -1)
+  [[[2, 0], [0, 1]], 2],      // stretch x only, the two axes
+  [[[0, 1], [1, 0]], 2],      // swap x and y
+  [[[1, 1], [1, 1]], 2],      // squash onto the line y = x
+  [[[1, 1], [0, 1]], 1],      // shear, only the x axis
+  [[[0, -1], [1, 0]], 0]      // rotation by 90 degrees, no real eigenvectors
+];
+
 // Tests ---------------------------------------------------------------------
 
 for (const matrix of scalingMatrices) {
-  test('isScalingMatrix accepts' + JSON.stringify(matrix), () => {
+  test('isScalingMatrix accepts ' + JSON.stringify(matrix), () => {
     assert.equal(isScalingMatrix(math.matrix(matrix)), true);
   });
 }
 
 for (const matrix of otherMatrices) {
-  test('isScalingMatrix rejects' + JSON.stringify(matrix), () => {
+  test('isScalingMatrix rejects ' + JSON.stringify(matrix), () => {
     assert.equal(isScalingMatrix(math.matrix(matrix)), false);
+  });
+}
+
+for (const [matrix, expectedCount] of eigenvectorCases) {
+  test('realEigenvectors finds ' + expectedCount + ' for ' + JSON.stringify(matrix), () => {
+    const result = realEigenvectors(math.matrix(matrix));
+    assert.equal(result.length, expectedCount);
+
+    for (const { value, vector } of result) {
+      // an eigenvector only gets stretched: matrix times vector equals value times vector
+      const stretched = math.multiply(math.matrix(matrix), vector);   // <-- here
+      const expected = math.multiply(value, vector);
+      const leftover = /** @type {number} */ (math.norm(math.subtract(stretched, expected)));
+      assert.ok(leftover < ZERO_TOLERANCE);
+
+      // every eigenvector has length 1
+      const length = /** @type {number} */ (math.norm(vector));
+      assert.ok(math.abs(length - 1) < ZERO_TOLERANCE);
+    }
   });
 }
