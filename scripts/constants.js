@@ -4,4 +4,11 @@
  */
 const ZERO_TOLERANCE = 0.001;
 
-export { ZERO_TOLERANCE };
+/**
+ * The largest and smallest numbers a user can type into a matrix input. Matches the visible grid,
+ * which shows [-5, 5] on each axis.
+ */
+const MAX_INPUT_VALUE = 5.0;
+const MIN_INPUT_VALUE = -5.0;
+
+export { ZERO_TOLERANCE, MAX_INPUT_VALUE, MIN_INPUT_VALUE };
