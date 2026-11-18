@@ -1,5 +1,7 @@
 /** @import { Matrix } from 'mathjs' */
 
+import { ZERO_TOLERANCE } from './constants.js';
+
 /**
  * Returns the identity matrix. Made into its own function for the type cast.
  * @returns {Matrix} The 2x2 identity matrix.
@@ -38,4 +40,25 @@ function realEigenvectors(matrix) {
   return result;
 }
 
-export { identityMatrix, realEigenvectors };
+/**
+ * Check whether a given 2x2 matrix only scales, such as the identity matrix.
+ * If it does that means every vector is an eigenvector.
+ * @param {Matrix} matrix A 2x2 matrix.
+ * @returns {boolean} True if every vector is an eigenvector.
+ */
+function isScalingMatrix(matrix) {
+  // the entries of the matrix [[a, b], [c, d]]
+  const a = matrix.get([0, 0]);
+  const b = matrix.get([0, 1]);
+  const c = matrix.get([1, 0]);
+  const d = matrix.get([1, 1]);
+
+  // a scaling matrix looks like [[a, 0], [0, d]] where a = d.
+  const bIsZero = math.abs(b) < ZERO_TOLERANCE;
+  const cIsZero = math.abs(c) < ZERO_TOLERANCE;
+  const aEqualsD = math.abs(a - d) < ZERO_TOLERANCE;
+
+  return (bIsZero && cIsZero && aEqualsD);
+}
+
+export { identityMatrix, realEigenvectors, isScalingMatrix };
