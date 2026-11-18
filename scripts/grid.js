@@ -1,6 +1,7 @@
 /** @import { Matrix } from 'mathjs' */
 
 import { identityMatrix } from './math.js';
+import { ZERO_TOLERANCE } from './constants.js';
 
 /**
  * Render a coordinate grid on the given `<canvas>` element with the given basis matrix.
@@ -107,7 +108,7 @@ function renderGridLines(context, pixelsPerUnit, extent, basis_matrix, line_widt
 function renderDeterminant(context, pixelsPerUnit, basis_matrix) {
   const determinant = math.det(basis_matrix);
 
-  if (math.abs(determinant) < 0.001) {
+  if (math.abs(determinant) < ZERO_TOLERANCE) {
     return;
   }
 
