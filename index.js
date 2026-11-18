@@ -5,8 +5,8 @@ let gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('gri
 renderGrid(
   gridElement, 
   math.matrix([
-    [2, 1],
-    [1, 2]
+    [1, 0],
+    [0, 1]
   ]),
   true,
   true

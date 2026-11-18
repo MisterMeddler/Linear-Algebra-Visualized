@@ -1,6 +1,6 @@
 /** @import { Matrix } from 'mathjs' */
 
-import { identityMatrix, realEigenvectors } from './math.js';
+import { identityMatrix, realEigenvectors, isScalingMatrix } from './math.js';
 import { ZERO_TOLERANCE } from './constants.js';
 
 /**
@@ -147,20 +147,35 @@ function renderDeterminant(context, pixelsPerUnit, basis_matrix) {
 
 /**
  * Render a line through the origin along each real eigenvector of the given basis matrix.
- * @param {CanvasRenderingContext2D} context The context on which to render the determinant.
+ * @param {CanvasRenderingContext2D} context The context on which to render the eigenvectors.
  * @param {number} pixelsPerUnit The number of canvas pixels per unit in the coordinate space.
  * @param {number} extent How many units to display in every direction.
- * @param {Matrix} basis_matrix The basis matrix whose determinant to render.
+ * @param {Matrix} basis_matrix The basis matrix whose eigenvectors to render.
  */
 function renderEigenvectors(context, pixelsPerUnit, extent, basis_matrix) {
+  // every direction is an eigenvector, so obviously we can't draw that
+  if (isScalingMatrix(basis_matrix)) {
+    renderMessage(context, 'Every vector is an eigenvector');
+    return;
+  }
+
+  const eigenvectors = realEigenvectors(basis_matrix);
+
+  // no direction stays on its own line, such as in a rotation
+  if (eigenvectors.length === 0) {
+    renderMessage(context, 'No real eigenvectors');
+    return;
+  }
+
+  
   // style
-  context.lineWidth = 5;
+  context.lineWidth = 3;
   context.strokeStyle = 'deeppink';
   context.setLineDash([10, 5]);
 
   context.beginPath();
 
-  for (const { vector } of realEigenvectors(basis_matrix)) {
+  for (const { vector } of eigenvectors) {
     // how far to go from the origin, in pixels, to reach past the edge of the grid
     const length = extent * pixelsPerUnit;
 
@@ -176,8 +191,31 @@ function renderEigenvectors(context, pixelsPerUnit, extent, basis_matrix) {
   // draw it all now
   context.stroke();
 
-  // turn dashes back off because it's like a toggle?!?
+  // turn dashes back off :)
   context.setLineDash([]);
+}
+
+/**
+ * Render a short message in the top-left corner of the grid. Needed for 
+ * eigenvector special cases. Temporary, just needed a place to put
+ * these messages.
+ * @param {CanvasRenderingContext2D} context The context on which to render the message.
+ * @param {string} message  The text to show.
+ */
+function renderMessage(context, message) {
+  // the canvas's width in pixels, read from the canvas this context draws on
+  const canvasSize = context.canvas.width;
+
+  // style
+  context.fillStyle = 'deeppink';
+  context.font = 'bold 16px monospace';
+
+  // The grid's coordinate space is flipped so that y faces up
+  // This would be an issue for my text message...
+  context.save(); //save it
+  context.scale(1, -1);
+  context.fillText(message, -canvasSize / 2 + 10, -canvasSize / 2 + 25);
+  context.restore(); //put it all back
 }
 
 /**
