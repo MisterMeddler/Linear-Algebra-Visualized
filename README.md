@@ -29,6 +29,8 @@ A webapp for helping learners visualize linear algebra operations for improving 
 
 - A static coordinate plane that can render any 2x2 basis matrix, including its
   gridlines, basis vectors, and determinant.
+- Eigenvector lines: real eigenvectors are drawn as dashed lines through the
+  origin, with a message for rotations and scaling matrices.
 
 
 ---
@@ -112,7 +114,7 @@ commands and the entry page will be confirmed once development begins.
 
 ### Running Tests
 
-Tests use Node's built-in test runner. Test files go in 'tests/' and are named '*.test.js'. Each source file should have its own test file.
+Tests use Node's built-in test runner. Test files go in 'tests/' and are named '*.test.js'.
 
 ```
 npm test

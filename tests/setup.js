@@ -3,7 +3,8 @@
 // Then we use mathjs.d.ts to tell our IDE what we mean everytime we use the math object.
 // However, Node (what's running our tests) doesn't have a browser, and never reads index.html.
 // So it doesn't have a math object.
-// The solution: creating a math object from a 
+// The solution: build a math object from mathjs and make it global before any test runs. See the node
+// script for the new --import command.
 
 import { create, all } from 'mathjs';
 
