@@ -10,9 +10,9 @@ const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('g
 
 // Button references
 
-const animateButton = document.getElementById('animate-btn');
-const determinantButton = document.getElementById('determinant-btn');
-const eigenvectorsButton = document.getElementById('eigenvectors-btn');
+const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById('animate-btn'));
+const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
+const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElementById('eigenvectors-btn'));
 
 
 // Animation Button
