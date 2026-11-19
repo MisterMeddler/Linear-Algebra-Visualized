@@ -1,5 +1,5 @@
 import { gridElement } from '../../index.js';
-import { inputMatrices, activeInputMatrixIndex, displaySettings } from '../global_state.js';
+import { inputMatrices, activeInputMatrixIndex, displaySettings, animationRunning } from '../global_state.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
 import { renderGrid } from './render.js';
 

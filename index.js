@@ -1,5 +1,5 @@
 import { onGridPointerdown, onGridLostpointercapture } from './scripts/grid/input.js';
-import { displaySettings, inputMatrices, activeInputMatrixIndex } from './scripts/global_state.js';
+import { displaySettings, animationRunning, inputMatrices, activeInputMatrixIndex } from './scripts/global_state.js';
 import { renderGrid } from './scripts/grid/render.js';
 
 
@@ -18,11 +18,11 @@ const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElement
 // Animation Button
 
 animateButton.addEventListener('click', () => {
-  displaySettings.showAnimation = !displaySettings.showAnimation;
+  animationRunning.currentlyAnimating = !animationRunning.currentlyAnimating;
 
   //Animation functionality goes here
 
-  animateButton.classList.toggle('active', displaySettings.showAnimation);
+  animateButton.classList.toggle('active', animationRunning.currentlyAnimating);
 });
 
 

@@ -11,12 +11,18 @@ const inputMatrices = Array.from({length: 3}, () => identityMatrix());
 let activeInputMatrixIndex = 0;
 
 /**
+ * Canvas animation setting
+ */
+const animationRunning = {
+    currentlyAnimating: false
+};
+
+/**
  * Canvas grid display settings
  */
 const displaySettings = {
-  showAnimation: false,
   showDeterminant: false,
   showEigenvectors: false
 };
 
-export { inputMatrices, activeInputMatrixIndex, displaySettings };
+export { inputMatrices, activeInputMatrixIndex, displaySettings, animationRunning };
