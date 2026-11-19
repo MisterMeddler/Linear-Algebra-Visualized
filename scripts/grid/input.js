@@ -1,5 +1,5 @@
 import { gridElement } from '../../index.js';
-import { inputMatrices, activeInputMatrixIndex } from '../global_state.js';
+import { inputMatrices, activeInputMatrixIndex, displaySettings, animationRunning } from '../global_state.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
 import { renderGrid } from './render.js';
 
@@ -84,7 +84,7 @@ function onGridPointermove(ev) {
   inputMatrix.set([0, selectedColumn], pointerX);
   inputMatrix.set([1, selectedColumn], pointerY);
 
-  renderGrid(gridElement, inputMatrices[activeInputMatrixIndex], true);
+  renderGrid(gridElement, inputMatrices[activeInputMatrixIndex], displaySettings.showDeterminant);
 }
 
 /**
