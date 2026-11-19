@@ -227,7 +227,7 @@ h1, h2 {
 */
 .canvas-controls button {
   flex: 1;
-  
+
   padding: 10px 16px;
   border: 1px solid var(--accent);
   border-radius: 5px;
@@ -235,6 +235,10 @@ h1, h2 {
   background-color: var(--surface);
   color: var(--text);
   cursor: pointer;
+
+   transition: background-color 0.15s ease,
+               box-shadow 0.15s ease,
+               transform 0.15s ease;
 }
 
 /*
