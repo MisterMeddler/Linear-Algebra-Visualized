@@ -226,6 +226,8 @@ h1, h2 {
 
 */
 .canvas-controls button {
+  flex: 1;
+  
   padding: 10px 16px;
   border: 1px solid var(--accent);
   border-radius: 5px;
@@ -243,6 +245,30 @@ h1, h2 {
 .canvas-controls button:hover {
   background-color: var(--accent);
   color: white;
+}
+
+/*
+  Button Active:
+  Changes appearance of a button when it is clicked or active. The active status is a toggle.
+  Apperance of button reflects what state it is currently in.
+*/
+.canvas-controls button.active {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: white;
+
+  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.25);
+  transform: translateY(2px);
+}
+
+/*
+  Button Focus:
+  Adds an outline over selected button when naviagting with keyboard functions
+  i.e. Tab
+*/
+.canvas-controls button:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
 }
 
 /*

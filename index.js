@@ -1,9 +1,58 @@
 import { onGridPointerdown, onGridLostpointercapture } from './scripts/grid/input.js';
+import { displaySettings, inputMatrices, activeInputMatrixIndex } from './scripts/global_state.js';
 import { renderGrid } from './scripts/grid/render.js';
+
 
 // HTML Elements
 
 const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
+
+
+// Button references
+
+const animateButton = document.getElementById('animate-btn');
+const determinantButton = document.getElementById('determinant-btn');
+const eigenvectorsButton = document.getElementById('eigenvectors-btn');
+
+
+// Animation Button
+
+animateButton.addEventListener('click', () => {
+  displaySettings.showAnimation = !displaySettings.showAnimation;
+
+  //Animation functionality goes here
+
+  animateButton.classList.toggle('active', displaySettings.showAnimation);
+});
+
+
+// Determinant Button
+
+determinantButton.addEventListener('click', () => {
+  displaySettings.showDeterminant = !displaySettings.showDeterminant;
+
+  renderGrid(
+    gridElement, inputMatrices[activeInputMatrixIndex], 
+    displaySettings.showDeterminant
+  );
+
+  determinantButton.classList.toggle('active', displaySettings.showDeterminant);
+});
+
+
+// Eigenvectors Button
+
+eigenvectorsButton.addEventListener('click', () => {
+  displaySettings.showEigenvectors = !displaySettings.showEigenvectors;
+  /*
+  Commenting this out until Arlens Eigenvectors PR is active
+  renderGrid(
+    gridElement, inputMatrices[activeInputMatrixIndex], 
+    displaySettings.showDeterminant, displaySettings.showEigenvectors
+  );
+  */
+  eigenvectorsButton.classList.toggle('active', displaySettings.showEigenvectors);
+});
 
 
 // Event Listeners
@@ -20,7 +69,7 @@ renderGrid(
     [1, 0],
     [0, 1]
   ]),
-  true,
+  displaySettings.showDeterminant,
 );
 
 export { gridElement };

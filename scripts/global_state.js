@@ -10,4 +10,13 @@ const inputMatrices = Array.from({length: 3}, () => identityMatrix());
  */
 let activeInputMatrixIndex = 0;
 
-export { inputMatrices, activeInputMatrixIndex };
+/**
+ * Canvas grid display settings
+ */
+const displaySettings = {
+  showAnimation: false,
+  showDeterminant: false,
+  showEigenvectors: false
+};
+
+export { inputMatrices, activeInputMatrixIndex, displaySettings };
