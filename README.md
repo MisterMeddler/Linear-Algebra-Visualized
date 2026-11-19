@@ -27,8 +27,11 @@ A webapp for helping learners visualize linear algebra operations for improving 
 
 ## ⚙️ Current Features
 
+<<<<<<< HEAD
 - A coordinate plane that can render any 2x2 basis matrix, including its
   determinant, with intuitively draggable basis vectors.
+=======
+- A static coordinate plane that can render any 2x2 basis matrix.
 - A 2x2 matrix input that draws the identity matrix at startup and saves and redraws valid entries as you type, leave a field, or press Enter. Invalid entries rejected.
 - A small Refresh button below the inputs to redraw the saved matrix.
 - A Previous matrix toggle (off at startup) that shows the immediately previous valid matrix.

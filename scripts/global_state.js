@@ -10,4 +10,16 @@ const inputMatrices = Array.from({length: 3}, () => identityMatrix());
  */
 let activeInputMatrixIndex = 0;
 
-export { inputMatrices, activeInputMatrixIndex };
+/**
+ * Selects which input matrix is shown on the grid.
+ * @param {number} index The index of the matrix to show.
+ */
+function setActiveInputMatrixIndex(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= inputMatrices.length) {
+    throw new RangeError(`Matrix index must be between 0 and ${inputMatrices.length - 1}.`);
+  }
+
+  activeInputMatrixIndex = index;
+}
+
+export { inputMatrices, activeInputMatrixIndex, setActiveInputMatrixIndex };

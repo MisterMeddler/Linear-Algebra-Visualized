@@ -1,55 +1,59 @@
 import { parseEntry } from './validation.js';
 
 /**
- * Connect four matrix fields to a saved matrix object and updates
- * @param {NodeListOf<HTMLInputElement>} inputs The four fields by row
- * @param {HTMLElement | null} errorMessage error catch
- * @param {(matrices: { entries: number[][] }[]) => void} onSave
+ * Connect three groups of four matrix fields to the saved matrix values
+ * @param {NodeListOf<HTMLInputElement>[]} inputGroups By row
+ * @param {HTMLElement | null} errorMessage Error display
+ * @param {(index: number) => void} onSelect Called for each matrix activation to switch focus
+ * @param {(matrices: { entries: number[][] }[], index: number) => void} onSave
  * @returns {{ entries: number[][] }[]}
  */
-function connectMatrixInputs(inputs, errorMessage, onSave) {
-  if (inputs.length !== 4) {
-    throw new Error('The matrix needs exactly four input fields.');
+function connectMatrixInputs(inputGroups, errorMessage, onSelect, onSave) {
+  if (inputGroups.length !== 3 || inputGroups.some((inputs) => inputs.length !== 4)) {
+    throw new Error('There must be three matrices with exactly four input fields each.');
   }
   if (errorMessage === null) {
     throw new Error('The matrix input error message element is missing.');
   }
 
-  // Keep saved values in rows so they match the page look
-  const matrix = {
+  const matrices = inputGroups.map(() => ({
     entries: [
       [1, 0],
       [0, 1]
     ]
-  };
-  const matrices = [matrix];
+  }));
 
-  inputs.forEach((input, index) => {
-    const row = Math.floor(index / 2);
-    const column = index % 2;
-    input.value = matrix.entries[row][column].toString();
+  inputGroups.forEach((inputs, matrixIndex) => {
+    const matrix = matrices[matrixIndex];
+    inputs.forEach((input, inputIndex) => {
+      const row = Math.floor(inputIndex / 2);
+      const column = inputIndex % 2;
+      input.value = matrix.entries[row][column].toString();
 
-    const saveEntry = () => {
-      const result = parseEntry(input.value);
-      if (result.error !== null) {
-        input.setAttribute('aria-invalid', 'true');
-        errorMessage.textContent = result.error;
-        return;
-      }
+      input.addEventListener('focus', () => onSelect(matrixIndex));
 
-      input.removeAttribute('aria-invalid');
-      errorMessage.textContent = '';
-      matrix.entries[row][column] = result.value;
-      onSave(matrices);
-    };
+      const saveEntry = () => {
+        const result = parseEntry(input.value);
+        if (result.error !== null) {
+          input.setAttribute('aria-invalid', 'true');
+          errorMessage.textContent = result.error;
+          return;
+        }
 
-    input.addEventListener('input', saveEntry);
-    input.addEventListener('blur', saveEntry);
-    input.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        saveEntry();
-      }
+        input.removeAttribute('aria-invalid');
+        errorMessage.textContent = '';
+        matrix.entries[row][column] = result.value;
+        onSave(matrices, matrixIndex);
+      };
+
+      input.addEventListener('input', saveEntry);
+      input.addEventListener('blur', saveEntry);
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          saveEntry();
+        }
+      });
     });
   });
 
