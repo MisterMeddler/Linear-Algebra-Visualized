@@ -1,75 +1,83 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import parseEntry, { MAX_VALUE, MIN_VALUE } from '../scripts/validation.js';
+import { parseEntry, MAX_VALUE, MIN_VALUE } from '../scripts/validation.js';
 
-// saving space by using pattern where (input, expected) is listed and used with for loop
-// validEntries is an array of pairs [i,j] where i is the entry and j is expected
+// Test cases --------------------------------------------------------
+
+// Valid entries: pairs of [entry, expected value]
 /** @type {[string, number][]} */
-let validEntries = [
-    ['0', 0],
-    ['9', 9],
-    ['-9', -9],
-    ['9.0', 9.0],
-    ['-9.0', -9.0],
-    ['0.9', 0.9],
-    ['-0.9', -0.9],
-    ['.9', 0.9],
-    ['-.9', -0.9],
-    ['9.', 9],
-    [MAX_VALUE.toString(), MAX_VALUE],
-    [MIN_VALUE.toString(), MIN_VALUE]
+const validEntries = [
+  ['0', 0],                              // zero
+  ['3', 3],                              // positive integer
+  ['-3', -3],                            // negative integer
+  ['3.0', 3.0],                          // positive decimal
+  ['-3.0', -3.0],                        // negative decimal
+  ['0.3', 0.3],                          // decimal between 0 and 1
+  ['-0.3', -0.3],                        // decimal between -1 and 0
+  ['.3', 0.3],                           // no leading zero
+  ['-.3', -0.3],                         // no leading zero, negative
+  ['3.', 3],                             // trailing decimal point
+  [MAX_VALUE.toString(), MAX_VALUE],     // top of the range
+  [MIN_VALUE.toString(), MIN_VALUE]      // bottom of the range
 ];
 
-for (let [entry, expected] of validEntries) {
-    test('parseEntry accepts "' + entry + '"', () => {
-        assert.deepEqual(parseEntry(entry), {value: expected, error: null}); 
-    });
-}
-
+// Invalid entries: blank, not a number, or a number format we don't accept
 /** @type {string[]} */
-let invalidEntries = [
-    '',
-    '   ',
-    'abc',
-    '2.0abc',
-    'abc2.0',
-    '-',
-    '.',
-    '-.',
-    '.-',
-    '--9',
-    '9-',
-    '1e5',
-    '0x10',
-    'Infinity',
-    'NaN',
-    '1.2.3',
-    '+5',
-    '1,000,000',
-    '9 9'
+const invalidEntries = [
+  '',             // empty
+  '   ',          // only spaces
+  'abc',          // letters
+  '2.0abc',       // number followed by letters
+  'abc2.0',       // letters followed by a number
+  '-',            // minus sign alone
+  '.',            // decimal point alone
+  '-.',           // minus sign and decimal point, no digits
+  '.-',           // minus sign in the wrong place, no digits
+  '--9',          // two minus signs
+  '9-',           // minus sign after the number
+  '1e5',          // scientific notation
+  '0x10',         // hexadecimal
+  'Infinity',     // text that Number() turns into Infinity
+  'NaN',          // text that Number() turns into NaN
+  '1.2.3',        // two decimal points
+  '+5',           // plus sign
+  '1,000,000',    // commas
+  '9 9'           // space inside the number
 ];
 
-// saying that the value returned should be null, and error message should NOT be blank
-for (let entry of invalidEntries) {
-    test('parseEntry rejects "' + entry + '"', () => {
-        let result = parseEntry(entry);
-        assert.equal(result.value, null);
-        assert.notEqual(result.error, null);
-    });
+// Out-of-range entries: valid numbers just outside [MIN_VALUE, MAX_VALUE]
+/** @type {string[]} */
+const outOfRangeEntries = [
+  (MAX_VALUE + 1).toString(),    // just above the range
+  (MIN_VALUE - 1).toString()     // just below the range
+];
+
+// Tests ---------------------------------------------------------------
+
+for (const [entry, expected] of validEntries) {
+  test('parseEntry accepts "' + entry + '"', () => {
+    assert.deepEqual(parseEntry(entry), { value: expected, error: null });
+  });
 }
 
-// test to see if trim() is working
+// the value should be null, and the error message should not be null
+for (const entry of invalidEntries) {
+  test('parseEntry rejects "' + entry + '"', () => {
+    const result = parseEntry(entry);
+    assert.equal(result.value, null);
+    assert.notEqual(result.error, null);
+  });
+}
+
+for (const entry of outOfRangeEntries) {
+  test('parseEntry rejects "' + entry + '"', () => {
+    const result = parseEntry(entry);
+    assert.equal(result.value, null);
+    assert.notEqual(result.error, null);
+  });
+}
+
+// checks that trim() removes the spaces around an entry
 test('parseEntry ignores surrounding spaces', () => {
-    assert.equal(parseEntry('  9 ').value, 9);
+  assert.equal(parseEntry('  3 ').value, 3);
 });
-
-// update below test according to decided range
-/** @type {string[]} */
-let outOfRangeEntires = [(MAX_VALUE + 1).toString(), (MIN_VALUE - 1).toString()];
-for (let entry of outOfRangeEntires) {
-    test('parseEntry rejects "' + entry + '"', () => {
-        let result = parseEntry(entry);
-        assert.equal(result.value, null);
-        assert.notEqual(result.error, null);
-    });
-}
