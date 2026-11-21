@@ -1,56 +1,20 @@
 import { onGridPointerdown, onGridLostpointercapture } from './scripts/grid/input.js';
-import { displaySettings, animationRunning, inputMatrices, activeInputMatrixIndex } from './scripts/global_state.js';
+import { displaySettings } from './scripts/global_state.js';
 import { renderGrid } from './scripts/grid/render.js';
+import {
+  onAnimateButtonClick,
+  onDeterminantButtonClick,
+  onEigenvectorsButtonClick
+} from './scripts/buttons.js';
 
 
 // HTML Elements
 
 const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
 
-
-// Button references
-
 const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById('animate-btn'));
 const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
 const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElementById('eigenvectors-btn'));
-
-
-// Animation Button
-
-animateButton.addEventListener('click', () => {
-  animationRunning.currentlyAnimating = !animationRunning.currentlyAnimating;
-
-  //Animation functionality goes here
-
-  animateButton.classList.toggle('active', animationRunning.currentlyAnimating);
-});
-
-
-// Determinant Button
-
-determinantButton.addEventListener('click', () => {
-  displaySettings.showDeterminant = !displaySettings.showDeterminant;
-
-  renderGrid(
-    gridElement, inputMatrices[activeInputMatrixIndex], 
-    displaySettings.showDeterminant,
-    displaySettings.showEigenvectors
-  );
-
-  determinantButton.classList.toggle('active', displaySettings.showDeterminant);
-});
-
-
-// Eigenvectors Button
-
-eigenvectorsButton.addEventListener('click', () => {
-  displaySettings.showEigenvectors = !displaySettings.showEigenvectors;
-  renderGrid(
-    gridElement, inputMatrices[activeInputMatrixIndex], 
-    displaySettings.showDeterminant, displaySettings.showEigenvectors
-  );
-  eigenvectorsButton.classList.toggle('active', displaySettings.showEigenvectors);
-});
 
 
 // Event Listeners
@@ -58,11 +22,15 @@ eigenvectorsButton.addEventListener('click', () => {
 gridElement.addEventListener('pointerdown', onGridPointerdown);
 gridElement.addEventListener('lostpointercapture', onGridLostpointercapture);
 
+animateButton.addEventListener('click', onAnimateButtonClick);
+determinantButton.addEventListener('click', onDeterminantButtonClick);
+eigenvectorsButton.addEventListener('click', onEigenvectorsButtonClick);
+
 
 // Visible Setup
 
 renderGrid(
-  gridElement, 
+  gridElement,
   math.matrix([
     [1, 0],
     [0, 1]
@@ -71,4 +39,4 @@ renderGrid(
   displaySettings.showEigenvectors
 );
 
-export { gridElement };
+export { gridElement, animateButton, determinantButton, eigenvectorsButton };
