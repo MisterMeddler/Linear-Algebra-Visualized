@@ -45,7 +45,7 @@ function renderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) {
   }
   //eigenvectors
   if (showEigenvectors) {
-    renderEigenvectors(context, pixelsPerUnit, extent, basis_matrix);
+    renderEigenvectors(context, pixelsPerUnit, basis_matrix);
   }
   // axes
   renderAxes(context, pixelsPerUnit);
@@ -146,10 +146,9 @@ function renderDeterminant(context, pixelsPerUnit, basis_matrix) {
  * Render a line through the origin along each real eigenvector of the given basis matrix.
  * @param {CanvasRenderingContext2D} context The context on which to render the eigenvectors.
  * @param {number} pixelsPerUnit The number of canvas pixels per unit in the coordinate space.
- * @param {number} extent How many units to display in every direction.
  * @param {Matrix} basis_matrix The basis matrix whose eigenvectors to render.
  */
-function renderEigenvectors(context, pixelsPerUnit, extent, basis_matrix) {
+function renderEigenvectors(context, pixelsPerUnit, basis_matrix) {
   // every direction is an eigenvector, so obviously we can't draw that
   if (isScalingMatrix(basis_matrix)) {
     renderMessage(context, 'Every vector is an eigenvector');
