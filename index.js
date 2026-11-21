@@ -1,4 +1,4 @@
-import { onGridPointerdown, onGridLostpointercapture } from './scripts/grid/input.js';
+import { onGridPointerdown, onGridLostPointercapture } from './scripts/grid/input.js';
 import { displaySettings } from './scripts/global_state.js';
 import { renderGrid } from './scripts/grid/render.js';
 import {
@@ -20,7 +20,7 @@ const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElement
 // Event Listeners
 
 gridElement.addEventListener('pointerdown', onGridPointerdown);
-gridElement.addEventListener('lostpointercapture', onGridLostpointercapture);
+gridElement.addEventListener('lostpointercapture', onGridLostPointercapture);
 
 animateButton.addEventListener('click', onAnimateButtonClick);
 determinantButton.addEventListener('click', onDeterminantButtonClick);

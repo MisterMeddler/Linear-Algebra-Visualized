@@ -1,5 +1,5 @@
 import { gridElement } from '../../index.js';
-import { inputMatrices, activeInputMatrixIndex, displaySettings, animationRunning } from '../global_state.js';
+import { inputMatrices, activeInputMatrixIndex, displaySettings } from '../global_state.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
 import { renderGrid } from './render.js';
 
@@ -92,7 +92,7 @@ function onGridPointermove(ev) {
  * 
  * Frees the mouse movement tracker and resets the dragging state.
  */
-function onGridLostpointercapture() {
+function onGridLostPointercapture() {
   // Stop tracking pointer movement.
   gridElement.removeEventListener('pointermove', onGridPointermove);
 
@@ -100,4 +100,4 @@ function onGridLostpointercapture() {
   selectedColumn = null;
 }
 
-export { onGridPointerdown, onGridLostpointercapture };
+export { onGridPointerdown, onGridLostPointercapture };
