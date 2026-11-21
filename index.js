@@ -33,7 +33,8 @@ determinantButton.addEventListener('click', () => {
 
   renderGrid(
     gridElement, inputMatrices[activeInputMatrixIndex], 
-    displaySettings.showDeterminant
+    displaySettings.showDeterminant,
+    displaySettings.showEigenvectors
   );
 
   determinantButton.classList.toggle('active', displaySettings.showDeterminant);
@@ -44,13 +45,10 @@ determinantButton.addEventListener('click', () => {
 
 eigenvectorsButton.addEventListener('click', () => {
   displaySettings.showEigenvectors = !displaySettings.showEigenvectors;
-  /*
-  Commenting this out until Arlens Eigenvectors PR is active
   renderGrid(
     gridElement, inputMatrices[activeInputMatrixIndex], 
     displaySettings.showDeterminant, displaySettings.showEigenvectors
   );
-  */
   eigenvectorsButton.classList.toggle('active', displaySettings.showEigenvectors);
 });
 
@@ -70,6 +68,7 @@ renderGrid(
     [0, 1]
   ]),
   displaySettings.showDeterminant,
+  displaySettings.showEigenvectors
 );
 
 export { gridElement };
