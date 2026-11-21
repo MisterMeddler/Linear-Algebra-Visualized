@@ -27,10 +27,8 @@ A webapp for helping learners visualize linear algebra operations for improving 
 
 ## ⚙️ Current Features
 
-- A static coordinate plane that can render any 2x2 basis matrix, including its
-  gridlines, basis vectors, and determinant.
-- Eigenvector lines: real eigenvectors are drawn as dashed lines through the
-  origin, with a message for rotations and scaling matrices.
+- A coordinate plane that can render any 2x2 basis matrix, including its
+  determinant and eigenvectors, with intuitively draggable basis vectors.
 
 
 ---

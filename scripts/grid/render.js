@@ -1,7 +1,8 @@
 /** @import { Matrix } from 'mathjs' */
 
-import { identityMatrix, realEigenvectors, isScalingMatrix } from './math.js';
-import { ZERO_TOLERANCE } from './constants.js';
+import { identityMatrix, realEigenvectors, isScalingMatrix } from '../math.js';
+import { getCanvasSize, getPixelsPerUnit, extent } from './config.js';
+import { ZERO_TOLERANCE } from '../constants.js';
 
 /**
  * Render a coordinate grid on the given `<canvas>` element with the given basis matrix.
@@ -17,11 +18,11 @@ function renderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) {
     return;
   }
 
+  // Reset the context to clear the previous grid.
+  context.reset();
+
   // Get the `<canvas>` element's size, used for rendering the grid.
-  // The size is determined by the `width` and `height` properties in the HTML.
-  // For now, the canvas must be square. This can adjust in the future if desired.
-  console.assert(canvas.width === canvas.height);
-  const canvasSize = canvas.width;
+  const canvasSize = getCanvasSize(canvas);
 
   // Transform the `<canvas>` element's coordinate space to align with the visible coordinate
   // system. The translation moves the origin to the center of the canvas, and the scale inverts
@@ -30,17 +31,14 @@ function renderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) {
   context.scale(1, -1);
 
   // The number of canvas pixels per unit in the coordinate space.
-  const pixelsPerUnit = canvasSize / 10;
-
-  // How many units to display out from the origin.
-  const extent = 15;
+  const pixelsPerUnit = getPixelsPerUnit(canvasSize);
 
   // Render the grid elements in order. Later elements are drawn on top of earlier elements.
 
   // identity grid lines for reference
-  renderGridLines(context, pixelsPerUnit, extent, identityMatrix(), 1, 'gray');
+  renderGridLines(context, pixelsPerUnit, identityMatrix(), 1, 'gray');
   // basis grid lines
-  renderGridLines(context, pixelsPerUnit, extent, basis_matrix, 2, 'dodgerblue');
+  renderGridLines(context, pixelsPerUnit, basis_matrix, 2, 'dodgerblue');
   // determinant
   if (showDeterminant) {
     renderDeterminant(context, pixelsPerUnit, basis_matrix);
@@ -50,7 +48,7 @@ function renderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) {
     renderEigenvectors(context, pixelsPerUnit, extent, basis_matrix);
   }
   // axes
-  renderAxes(context, pixelsPerUnit, extent);
+  renderAxes(context, pixelsPerUnit);
   // j-hat
   renderVector(context, pixelsPerUnit, math.column(basis_matrix, 1), 'limegreen');
   // i-hat
@@ -61,12 +59,11 @@ function renderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) {
  * Render grid lines on a coordinate grid.
  * @param {CanvasRenderingContext2D} context The context on which to render the grid lines.
  * @param {number} pixelsPerUnit The number of canvas pixels per unit in the coordinate space.
- * @param {number} extent How many units to display in every direction.
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
  * @param {number} line_width The width of the grid lines.
  * @param {string} line_color The color of the grid lines.
  */
-function renderGridLines(context, pixelsPerUnit, extent, basis_matrix, line_width, line_color) {
+function renderGridLines(context, pixelsPerUnit, basis_matrix, line_width, line_color) {
   // style
   context.lineWidth = line_width;
   context.strokeStyle = line_color;
@@ -222,9 +219,8 @@ function renderMessage(context, message) {
  * Render axes on a coordinate grid.
  * @param {CanvasRenderingContext2D} context The context on which to render the axes.
  * @param {number} pixelsPerUnit The number of canvas pixels per unit in the coordinate space.
- * @param {number} extent How many units to display in every direction.
  */
-function renderAxes(context, pixelsPerUnit, extent) {
+function renderAxes(context, pixelsPerUnit) {
   // style
   context.lineWidth = 3;
   context.strokeStyle = 'black';
