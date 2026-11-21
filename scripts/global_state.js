@@ -1,9 +1,11 @@
 import { identityMatrix } from './math.js';
 
+
 /**
  * The three matrices that the user can interact with.
  */
 const inputMatrices = Array.from({length: 3}, () => identityMatrix());
+
 
 /**
  * The matrix that the user is actively interacting with. This matrix is shown on the grid.
@@ -11,11 +13,27 @@ const inputMatrices = Array.from({length: 3}, () => identityMatrix());
 let activeInputMatrixIndex = 0;
 
 /**
- * Canvas animation setting
+ * Set the value of `activeInputMatrixIndex`.
+ * @param {number} value The new value of `activeInputMatrixIndex`.
  */
-const animationRunning = {
-    currentlyAnimating: false
-};
+function setActiveInputMatrixIndex(value) {
+  activeInputMatrixIndex = value;
+}
+
+
+/**
+ * Whether the animation is currently playing.
+ */
+let animationPlaying = false;
+
+/**
+ * Set the value of `animationPlaying`.
+ * @param {boolean} value The new value of `animationPlaying`.
+ */
+function setAnimationPlaying(value) {
+  animationPlaying = value;
+}
+
 
 /**
  * Canvas grid display settings
@@ -25,4 +43,10 @@ const displaySettings = {
   showEigenvectors: false
 };
 
-export { inputMatrices, activeInputMatrixIndex, displaySettings, animationRunning };
+
+export {
+  inputMatrices,
+  activeInputMatrixIndex, setActiveInputMatrixIndex,
+  animationPlaying, setAnimationPlaying,
+  displaySettings
+};
