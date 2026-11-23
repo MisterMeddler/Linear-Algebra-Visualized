@@ -1,7 +1,6 @@
 import { onGridPointerdown, onGridLostpointercapture } from './scripts/grid/input.js';
 import { renderGrid } from './scripts/grid/render.js';
 import { connectMatrixInputs } from './scripts/matrix-input.js';
-import { identityMatrix } from './scripts/math.js';
 import {
   activeInputMatrixIndex,
   inputMatrices,
@@ -22,10 +21,6 @@ const matrixInputs = matrixIds.map((id) => {
 const inputError = document.getElementById('matrix-input-error');
 if (inputError === null) {
   throw new Error('The matrix input error message element is missing.');
-}
-const resetButton = document.getElementById('reset-btn');
-if (resetButton === null) {
-  throw new Error('The matrix reset button is missing.');
 }
 const overlayButton = document.getElementById('toggle-matrix-overlay');
 if (overlayButton === null) {
@@ -71,19 +66,6 @@ gridElement.addEventListener('matrixchange', () => {
   drawMatrix(matrices);
 });
 
-resetButton.addEventListener('click', () => {
-  matrices.forEach((matrix, matrixIndex) => {
-    const identity = identityMatrix();
-    inputMatrices[matrixIndex] = identity;
-    matrix.entries = /** @type {number[][]} */ (identity.toArray());
-    matrixInputs[matrixIndex].forEach((input, index) => {
-      input.value = matrix.entries[Math.floor(index / 2)][index % 2].toString();
-      input.removeAttribute('aria-invalid');
-    });
-  });
-  inputError.textContent = '';
-  drawMatrix(matrices);
-});
 overlayButton.addEventListener('click', () => {
   showMatrixOverlay = !showMatrixOverlay;
   overlayButton.setAttribute('aria-pressed', showMatrixOverlay.toString());
