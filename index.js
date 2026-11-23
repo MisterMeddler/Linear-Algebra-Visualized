@@ -27,12 +27,22 @@ const resetButton = document.getElementById('reset-btn');
 if (resetButton === null) {
   throw new Error('The matrix reset button is missing.');
 }
+const overlayButton = document.getElementById('toggle-matrix-overlay');
+if (overlayButton === null) {
+  throw new Error('The matrix overlay toggle button is missing.');
+}
+
+let showMatrixOverlay = false;
+
 /** @param {{ entries: number[][] }[]} matrixList */
 function drawMatrix(matrixList) {
   const entries = matrixList[activeInputMatrixIndex].entries;
   const basisMatrix = math.matrix(entries);
   inputMatrices[activeInputMatrixIndex] = basisMatrix;
-  renderGrid(gridElement, basisMatrix, true);
+  const overlayMatrices = showMatrixOverlay
+    ? inputMatrices.filter((_, index) => index !== activeInputMatrixIndex)
+    : [];
+  renderGrid(gridElement, basisMatrix, true, overlayMatrices);
   matrixIds.forEach((id, index) => {
     const container = document.getElementById(id);
     container?.classList.toggle('active', index === activeInputMatrixIndex);
@@ -72,6 +82,12 @@ resetButton.addEventListener('click', () => {
     });
   });
   inputError.textContent = '';
+  drawMatrix(matrices);
+});
+overlayButton.addEventListener('click', () => {
+  showMatrixOverlay = !showMatrixOverlay;
+  overlayButton.setAttribute('aria-pressed', showMatrixOverlay.toString());
+  overlayButton.textContent = `Overlay all matrices: ${showMatrixOverlay ? 'on' : 'off'}`;
   drawMatrix(matrices);
 });
 drawMatrix(matrices);

@@ -30,7 +30,7 @@
     <p>This is where a brief description can go.</p>
     
     <h2>Playground / Visualization</h2>
-    <p>Focus a matrix input to display it on the grid.</p>
+    <p>Focus a matrix input to display it on the grid, or overlay all three to compare them.</p>
 
     <!-- Parent container for the matrix inputs and grid-->
     <section class="matrix-container">
@@ -59,6 +59,7 @@
           <input class="matrix-input" type="text" placeholder="d" maxlength="15">
         </div>
 
+        <button id="toggle-matrix-overlay" type="button" aria-pressed="false">Overlay all matrices: off</button>
         <p id="matrix-input-error" role="status" aria-live="polite"></p>
 
       </div>
