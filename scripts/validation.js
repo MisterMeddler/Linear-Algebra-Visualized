@@ -1,3 +1,5 @@
+import { MAX_INPUT_VALUE, MIN_INPUT_VALUE } from './constants.js';
+
 /** 
  * This regex pattern (or similar) are commonly used to validate numbers from strings.
  * Perfect for the problem we have. Not perfect for every kind of number.
@@ -15,10 +17,6 @@
  *   $         Close the match, must reach the end of the text, so "2.0abc" is rejected.
  */ 
 const NUMBER_REGEX = /^-?(\d+\.?\d*|\.\d+)$/;
-
-// Matches the visible grid, which shows [-5, 5] on each axis.
-const MAX_VALUE = 5.0;
-const MIN_VALUE = -5.0;
 
 /**
  * Parse the text from a matrix input field. Validates whether or not the entry is a valid number.
@@ -43,12 +41,12 @@ function parseEntry(entry) {
   const trimmedNumber = Number(trimmed);
 
   //out of range check
-  if (trimmedNumber > MAX_VALUE || trimmedNumber < MIN_VALUE) {
+  if (trimmedNumber > MAX_INPUT_VALUE || trimmedNumber < MIN_INPUT_VALUE) {
     return { value: null, error: '"' + trimmedNumber + 
-      '" is out of range [' + MIN_VALUE + ', ' + MAX_VALUE + ']'};
+      '" is out of range [' + MIN_INPUT_VALUE + ', ' + MAX_INPUT_VALUE + ']'};
   }
 
   return { value: trimmedNumber, error: null };
 }
 
-export { parseEntry, MAX_VALUE, MIN_VALUE };
+export { parseEntry };
