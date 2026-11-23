@@ -27,12 +27,33 @@ const resetButton = document.getElementById('reset-btn');
 if (resetButton === null) {
   throw new Error('The matrix reset button is missing.');
 }
+const previousButton = document.getElementById('toggle-previous-matrix');
+if (previousButton === null) {
+  throw new Error('The previous matrix toggle button is missing.');
+}
+
+let showPreviousMatrix = false;
+/** @type {number[][] | null} */
+let lastEntries = null;
+/** @type {number[][] | null} */
+let previousEntries = null;
+
 /** @param {{ entries: number[][] }[]} matrixList */
 function drawMatrix(matrixList) {
   const entries = matrixList[activeInputMatrixIndex].entries;
+  if (lastEntries === null || entries.some((row, i) =>
+    row.some((value, j) => value !== lastEntries?.[i][j])
+  )) {
+    previousEntries = lastEntries;
+    lastEntries = entries.map((row) => [...row]);
+  }
+
   const basisMatrix = math.matrix(entries);
   inputMatrices[activeInputMatrixIndex] = basisMatrix;
-  renderGrid(gridElement, basisMatrix, true);
+  const previousMatrix = showPreviousMatrix && previousEntries !== null
+    ? math.matrix(previousEntries)
+    : null;
+  renderGrid(gridElement, basisMatrix, true, previousMatrix);
   matrixIds.forEach((id, index) => {
     const container = document.getElementById(id);
     container?.classList.toggle('active', index === activeInputMatrixIndex);
@@ -72,6 +93,14 @@ resetButton.addEventListener('click', () => {
     });
   });
   inputError.textContent = '';
+  lastEntries = null;
+  previousEntries = null;
+  drawMatrix(matrices);
+});
+previousButton.addEventListener('click', () => {
+  showPreviousMatrix = !showPreviousMatrix;
+  previousButton.setAttribute('aria-pressed', showPreviousMatrix.toString());
+  previousButton.textContent = `Previous matrix: ${showPreviousMatrix ? 'on' : 'off'}`;
   drawMatrix(matrices);
 });
 drawMatrix(matrices);

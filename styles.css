@@ -266,3 +266,8 @@ footer {
   min-height: 1.2em;
   color: #b00020;
 }
+
+#toggle-previous-matrix {
+  padding: 3px 8px;
+  font-size: 0.8rem;
+}

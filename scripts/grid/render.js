@@ -8,8 +8,9 @@ import { getCanvasSize, getPixelsPerUnit, extent } from './config.js';
  * @param {HTMLCanvasElement} canvas The `<canvas>` element on which to render the grid.
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
  * @param {boolean} showDeterminant Whether to show a parallelogram representing the determinant.
+ * @param {Matrix | null} previousMatrix The previous basis matrix
 */
-function renderGrid(canvas, basis_matrix, showDeterminant) {
+function renderGrid(canvas, basis_matrix, showDeterminant, previousMatrix = null) {
   // Get the `<canvas>` element's context, which is necessary for drawing on it.
   const context = canvas.getContext('2d');
   if (context === null) {
@@ -35,6 +36,9 @@ function renderGrid(canvas, basis_matrix, showDeterminant) {
 
   // identity grid lines for reference
   renderGridLines(context, pixelsPerUnit, identityMatrix(), 1, 'gray');
+  if (previousMatrix !== null) {
+    renderGridLines(context, pixelsPerUnit, previousMatrix, 2, 'rgba(255, 105, 180, 0.25)');
+  }
   // basis grid lines
   renderGridLines(context, pixelsPerUnit, basis_matrix, 2, 'dodgerblue');
   // determinant
