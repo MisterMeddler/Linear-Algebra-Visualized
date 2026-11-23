@@ -22,4 +22,19 @@ function setActiveInputMatrixIndex(index) {
   activeInputMatrixIndex = index;
 }
 
-export { inputMatrices, activeInputMatrixIndex, setActiveInputMatrixIndex };
+/**
+ * Canvas animation setting
+ */
+const animationRunning = {
+    currentlyAnimating: false
+};
+
+/**
+ * Canvas grid display settings
+ */
+const displaySettings = {
+  showDeterminant: false,
+  showEigenvectors: false
+};
+
+export { inputMatrices, activeInputMatrixIndex, setActiveInputMatrixIndex, displaySettings, animationRunning };

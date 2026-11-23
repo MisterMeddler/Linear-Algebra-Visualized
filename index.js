@@ -4,7 +4,9 @@ import { connectMatrixInputs } from './scripts/matrix-input.js';
 import {
   activeInputMatrixIndex,
   inputMatrices,
-  setActiveInputMatrixIndex
+  setActiveInputMatrixIndex,
+  displaySettings,
+  animationRunning
 } from './scripts/global_state.js';
 
 const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
@@ -48,7 +50,7 @@ function drawMatrix(matrixList) {
   const previousMatrix = showPreviousMatrix && previousEntries !== null
     ? math.matrix(previousEntries)
     : null;
-  renderGrid(gridElement, basisMatrix, true, previousMatrix);
+  renderGrid(gridElement, basisMatrix, displaySettings.showDeterminant, displaySettings.showEigenvectors, previousMatrix);
   matrixIds.forEach((id, index) => {
     const container = document.getElementById(id);
     container?.classList.toggle('active', index === activeInputMatrixIndex);
@@ -66,6 +68,46 @@ const matrices = connectMatrixInputs(matrixInputs, inputError, selectMatrix, (up
   inputMatrices[index] = math.matrix(updatedMatrices[index].entries);
   drawMatrix(updatedMatrices);
 });
+// Button references
+
+const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById('animate-btn'));
+const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
+const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElementById('eigenvectors-btn'));
+
+
+// Animation Button
+
+animateButton.addEventListener('click', () => {
+  animationRunning.currentlyAnimating = !animationRunning.currentlyAnimating;
+
+  //Animation functionality goes here
+
+  animateButton.classList.toggle('active', animationRunning.currentlyAnimating);
+});
+
+
+// Determinant Button
+
+determinantButton.addEventListener('click', () => {
+  displaySettings.showDeterminant = !displaySettings.showDeterminant;
+
+  drawMatrix(matrices);
+
+  determinantButton.classList.toggle('active', displaySettings.showDeterminant);
+});
+
+
+// Eigenvectors Button
+
+eigenvectorsButton.addEventListener('click', () => {
+  displaySettings.showEigenvectors = !displaySettings.showEigenvectors;
+  drawMatrix(matrices);
+  eigenvectorsButton.classList.toggle('active', displaySettings.showEigenvectors);
+});
+
+
+// Event Listeners
+
 gridElement.addEventListener('pointerdown', onGridPointerdown);
 gridElement.addEventListener('lostpointercapture', onGridLostpointercapture);
 gridElement.addEventListener('matrixchange', () => {

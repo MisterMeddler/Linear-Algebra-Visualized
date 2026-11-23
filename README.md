@@ -28,7 +28,7 @@ A webapp for helping learners visualize linear algebra operations for improving 
 ## ⚙️ Current Features
 
 - A coordinate plane that can render any 2x2 basis matrix, including its
-  determinant, with intuitively draggable basis vectors.
+  determinant and eigenvectors, with intuitively draggable basis vectors.
 - A 2x2 matrix input that draws the identity matrix at startup and saves and redraws valid entries as you type, leave a field, or press Enter. Invalid entries rejected.
 - A Previous matrix toggle (off at startup) that shows the immediately previous valid matrix.
 
@@ -114,7 +114,7 @@ commands and the entry page will be confirmed once development begins.
 
 ### Running Tests
 
-Tests use Node's built-in test runner. Test files go in 'tests/' and are named '*.test.js'. Each source file should have its own test file.
+Tests use Node's built-in test runner. Test files go in 'tests/' and are named '*.test.js'.
 
 ```
 npm test

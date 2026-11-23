@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseEntry, MAX_VALUE, MIN_VALUE } from '../scripts/validation.js';
+import { parseEntry } from '../scripts/validation.js';
+import { MAX_INPUT_VALUE, MIN_INPUT_VALUE } from '../scripts/constants.js';
 
 // Test cases --------------------------------------------------------
 
@@ -17,8 +18,8 @@ const validEntries = [
   ['.3', 0.3],                           // no leading zero
   ['-.3', -0.3],                         // no leading zero, negative
   ['3.', 3],                             // trailing decimal point
-  [MAX_VALUE.toString(), MAX_VALUE],     // top of the range
-  [MIN_VALUE.toString(), MIN_VALUE]      // bottom of the range
+  [MAX_INPUT_VALUE.toString(), MAX_INPUT_VALUE],     // top of the range
+  [MIN_INPUT_VALUE.toString(), MIN_INPUT_VALUE]      // bottom of the range
 ];
 
 // Invalid entries: blank, not a number, or a number format we don't accept
@@ -45,11 +46,11 @@ const invalidEntries = [
   '9 9'           // space inside the number
 ];
 
-// Out-of-range entries: valid numbers just outside [MIN_VALUE, MAX_VALUE]
+// Out-of-range entries: valid numbers just outside [MIN_INPUT_VALUE, MAX_INPUT_VALUE]
 /** @type {string[]} */
 const outOfRangeEntries = [
-  (MAX_VALUE + 1).toString(),    // just above the range
-  (MIN_VALUE - 1).toString()     // just below the range
+  (MAX_INPUT_VALUE + 1).toString(),    // just above the range
+  (MIN_INPUT_VALUE - 1).toString()     // just below the range
 ];
 
 // Tests ---------------------------------------------------------------

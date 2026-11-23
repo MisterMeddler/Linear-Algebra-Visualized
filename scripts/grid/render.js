@@ -1,16 +1,18 @@
 /** @import { Matrix } from 'mathjs' */
 
-import { identityMatrix } from '../math.js';
+import { identityMatrix, realEigenvectors, isScalingMatrix } from '../math.js';
 import { getCanvasSize, getPixelsPerUnit, extent } from './config.js';
+import { ZERO_TOLERANCE } from '../constants.js';
 
 /**
  * Render a coordinate grid on the given `<canvas>` element with the given basis matrix.
  * @param {HTMLCanvasElement} canvas The `<canvas>` element on which to render the grid.
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
  * @param {boolean} showDeterminant Whether to show a parallelogram representing the determinant.
+ * @param {boolean} showEigenvectors Whether to show lines along the real eigenvectors.
  * @param {Matrix | null} previousMatrix The previous basis matrix
 */
-function renderGrid(canvas, basis_matrix, showDeterminant, previousMatrix = null) {
+function renderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors, previousMatrix = null) {
   // Get the `<canvas>` element's context, which is necessary for drawing on it.
   const context = canvas.getContext('2d');
   if (context === null) {
@@ -44,6 +46,10 @@ function renderGrid(canvas, basis_matrix, showDeterminant, previousMatrix = null
   // determinant
   if (showDeterminant) {
     renderDeterminant(context, pixelsPerUnit, basis_matrix);
+  }
+  //eigenvectors
+  if (showEigenvectors) {
+    renderEigenvectors(context, pixelsPerUnit, basis_matrix);
   }
   // axes
   renderAxes(context, pixelsPerUnit);
@@ -108,7 +114,7 @@ function renderGridLines(context, pixelsPerUnit, basis_matrix, line_width, line_
 function renderDeterminant(context, pixelsPerUnit, basis_matrix) {
   const determinant = math.det(basis_matrix);
 
-  if (math.abs(determinant) < 0.001) {
+  if (math.abs(determinant) < ZERO_TOLERANCE) {
     return;
   }
 
@@ -138,6 +144,78 @@ function renderDeterminant(context, pixelsPerUnit, basis_matrix) {
 
   context.fill();
   context.stroke();
+}
+
+/**
+ * Render a line through the origin along each real eigenvector of the given basis matrix.
+ * @param {CanvasRenderingContext2D} context The context on which to render the eigenvectors.
+ * @param {number} pixelsPerUnit The number of canvas pixels per unit in the coordinate space.
+ * @param {Matrix} basis_matrix The basis matrix whose eigenvectors to render.
+ */
+function renderEigenvectors(context, pixelsPerUnit, basis_matrix) {
+  // every direction is an eigenvector, so obviously we can't draw that
+  if (isScalingMatrix(basis_matrix)) {
+    renderMessage(context, 'Every vector is an eigenvector');
+    return;
+  }
+
+  const eigenvectors = realEigenvectors(basis_matrix);
+
+  // no direction stays on its own line, such as in a rotation
+  if (eigenvectors.length === 0) {
+    renderMessage(context, 'No real eigenvectors');
+    return;
+  }
+
+  
+  // style
+  context.lineWidth = 3;
+  context.strokeStyle = 'deeppink';
+  context.setLineDash([10, 5]);
+
+  context.beginPath();
+
+  for (const { vector } of eigenvectors) {
+    // how far to go from the origin, in pixels, to reach past the edge of the grid
+    const length = extent * pixelsPerUnit;
+
+    //the x and y components of the eigenvector, stretched to that length
+    const x = vector.get([0]) * length;
+    const y = vector.get([1]) * length;
+
+    // a line from one side of the grid to the other through the origin
+    context.moveTo(-x, -y);
+    context.lineTo(x, y);
+  }
+
+  // draw it all now
+  context.stroke();
+
+  // turn dashes back off :)
+  context.setLineDash([]);
+}
+
+/**
+ * Render a short message in the top-left corner of the grid. Needed for 
+ * eigenvector special cases. Temporary, just needed a place to put
+ * these messages.
+ * @param {CanvasRenderingContext2D} context The context on which to render the message.
+ * @param {string} message  The text to show.
+ */
+function renderMessage(context, message) {
+  // the canvas's width in pixels, read from the canvas this context draws on
+  const canvasSize = context.canvas.width;
+
+  // style
+  context.fillStyle = 'deeppink';
+  context.font = 'bold 16px monospace';
+
+  // The grid's coordinate space is flipped so that y faces up
+  // This would be an issue for my text message...
+  context.save(); //save it
+  context.scale(1, -1);
+  context.fillText(message, -canvasSize / 2 + 10, -canvasSize / 2 + 25);
+  context.restore(); //put it all back
 }
 
 /**
