@@ -266,10 +266,3 @@ footer {
   min-height: 1.2em;
   color: #b00020;
 }
-
-#refresh-matrix,
-#toggle-previous-matrix,
-#toggle-matrix-overlay {
-  padding: 3px 8px;
-  font-size: 0.8rem;
-}

@@ -27,45 +27,12 @@ const resetButton = document.getElementById('reset-btn');
 if (resetButton === null) {
   throw new Error('The matrix reset button is missing.');
 }
-const refreshButton = document.getElementById('refresh-matrix');
-if (refreshButton === null) {
-  throw new Error('The matrix refresh button is missing.');
-}
-const previousButton = document.getElementById('toggle-previous-matrix');
-if (previousButton === null) {
-  throw new Error('The previous matrix toggle button is missing.');
-}
-const overlayButton = document.getElementById('toggle-matrix-overlay');
-if (overlayButton === null) {
-  throw new Error('The matrix overlay toggle button is missing.');
-}
-
-let showPreviousMatrix = false;
-let showMatrixOverlay = false;
-/** @type {number[][] | null} */
-let lastEntries = null;
-/** @type {number[][] | null} */
-let previousEntries = null;
-
 /** @param {{ entries: number[][] }[]} matrixList */
 function drawMatrix(matrixList) {
   const entries = matrixList[activeInputMatrixIndex].entries;
-  if (lastEntries === null || entries.some((row, i) =>
-    row.some((value, j) => value !== lastEntries?.[i][j])
-  )) {
-    previousEntries = lastEntries;
-    lastEntries = entries.map((row) => [...row]);
-  }
-
   const basisMatrix = math.matrix(entries);
   inputMatrices[activeInputMatrixIndex] = basisMatrix;
-  const previousMatrix = showPreviousMatrix && previousEntries !== null
-    ? math.matrix(previousEntries)
-    : null;
-  const overlayMatrices = showMatrixOverlay
-    ? inputMatrices.filter((_, index) => index !== activeInputMatrixIndex)
-    : [];
-  renderGrid(gridElement, basisMatrix, true, previousMatrix, overlayMatrices);
+  renderGrid(gridElement, basisMatrix, true);
   matrixIds.forEach((id, index) => {
     const container = document.getElementById(id);
     container?.classList.toggle('active', index === activeInputMatrixIndex);
@@ -94,7 +61,6 @@ gridElement.addEventListener('matrixchange', () => {
   drawMatrix(matrices);
 });
 
-refreshButton.addEventListener('click', () => drawMatrix(matrices));
 resetButton.addEventListener('click', () => {
   matrices.forEach((matrix, matrixIndex) => {
     const identity = identityMatrix();
@@ -106,20 +72,6 @@ resetButton.addEventListener('click', () => {
     });
   });
   inputError.textContent = '';
-  lastEntries = null;
-  previousEntries = null;
-  drawMatrix(matrices);
-});
-previousButton.addEventListener('click', () => {
-  showPreviousMatrix = !showPreviousMatrix;
-  previousButton.setAttribute('aria-pressed', showPreviousMatrix.toString());
-  previousButton.textContent = `Previous matrix: ${showPreviousMatrix ? 'on' : 'off'}`;
-  drawMatrix(matrices);
-});
-overlayButton.addEventListener('click', () => {
-  showMatrixOverlay = !showMatrixOverlay;
-  overlayButton.setAttribute('aria-pressed', showMatrixOverlay.toString());
-  overlayButton.textContent = `Overlay all matrices: ${showMatrixOverlay ? 'on' : 'off'}`;
   drawMatrix(matrices);
 });
 drawMatrix(matrices);

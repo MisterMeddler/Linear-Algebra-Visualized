@@ -8,10 +8,8 @@ import { getCanvasSize, getPixelsPerUnit, extent } from './config.js';
  * @param {HTMLCanvasElement} canvas The `<canvas>` element on which to render the grid.
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
  * @param {boolean} showDeterminant Whether to show a parallelogram representing the determinant.
- * @param {Matrix | null} previousMatrix The previous basis matrix
- * @param {Matrix[]} overlayMatrices Other basis matrices to display behind the active matrix, colors could get messy with more than 2
 */
-function renderGrid(canvas, basis_matrix, showDeterminant, previousMatrix = null, overlayMatrices = []) {
+function renderGrid(canvas, basis_matrix, showDeterminant) {
   // Get the `<canvas>` element's context, which is necessary for drawing on it.
   const context = canvas.getContext('2d');
   if (context === null) {
@@ -37,16 +35,6 @@ function renderGrid(canvas, basis_matrix, showDeterminant, previousMatrix = null
 
   // identity grid lines for reference
   renderGridLines(context, pixelsPerUnit, identityMatrix(), 1, 'gray');
-  if (previousMatrix !== null) {
-    renderGridLines(context, pixelsPerUnit, previousMatrix, 2, 'rgba(255, 105, 180, 0.25)');
-  }
-  const overlayColors = ['rgba(148, 80, 190, 0.65)', 'rgba(0, 150, 136, 0.65)'];
-  overlayMatrices.forEach((matrix, index) => {
-    const color = overlayColors[index % overlayColors.length];
-    renderGridLines(context, pixelsPerUnit, matrix, 1.5, color);
-    renderVector(context, pixelsPerUnit, math.column(matrix, 0), color);
-    renderVector(context, pixelsPerUnit, math.column(matrix, 1), color);
-  });
   // basis grid lines
   renderGridLines(context, pixelsPerUnit, basis_matrix, 2, 'dodgerblue');
   // determinant
