@@ -30,7 +30,7 @@
     <p>This is where a brief description can go.</p>
     
     <h2>Playground / Visualization</h2>
-    <p>This is where the matrix inputs and coordinate grid can go</p>
+    <p>Focus a matrix input to display it on the grid.</p>
 
     <!-- Parent container for the matrix inputs and grid-->
     <section class="matrix-container">
@@ -59,6 +59,8 @@
           <input class="matrix-input" type="text" placeholder="d" maxlength="15">
         </div>
 
+        <p id="matrix-input-error" role="status" aria-live="polite"></p>
+
       </div>
 
       <div class="canvas-container">
@@ -73,6 +75,7 @@
           <button id="animate-btn">Animate</button>
           <button id="determinant-btn">Determinant</button>
           <button id="eigenvectors-btn">Eigenvectors</button>
+          <button id="eigenvalues-btn">Eigenvalues</button>
 
         </section>
       </div>
