@@ -65,13 +65,9 @@ The following features would enhance the application but may not be achieved
 within the quarter.
 
 - **Gauss-Jordan Elimination Demonstration**
-
 - **Pleasant Sounds and Animations**
-
 - **Additional Animated Interfaces**
-
 - **Three-Dimensional Matrices**
-
 - **Lesson Interface**
 
 ---
