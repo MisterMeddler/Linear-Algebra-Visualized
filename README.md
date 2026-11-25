@@ -7,6 +7,13 @@ intuitive understanding and general enjoyment.
 
 ---
 
+## Progress Demo Video (Project Check-In #2)
+
+A current demonstration of the application and team progress can be found here.
+TODO: Make video and link here.
+
+---
+
 ## 👥 Group Members / Contributors
 
 | Name | Role | GitHub Username |
