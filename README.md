@@ -83,7 +83,7 @@ within the quarter.
 
 
 | **Week** | **Milestone / Deliverables** | **Owners** | **Evidence (PRs/Links/Demos)** |
-|-----------|------------------------------|-------------|--------------------------------|
+|----------|------------------------------|------------|--------------------------------|
 | Oct 19–25 | Establish communication, set up the environment, and begin design. | Team | Pending |
 | Oct 26–Nov 1 | Lay out HTML, set up matrix input, and prototype the coordinate plane. | Isaac, Arlen, Talon | Pending |
 | Nov 2–8 | Finish matrix input and coordinate plane rendering. | Arlen, Talon | Pending |
