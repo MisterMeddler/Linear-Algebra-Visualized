@@ -29,4 +29,5 @@ function getPixelsPerUnit(canvasSize) {
  */
 const extent = 15
 
+
 export { getCanvasSize, getPixelsPerUnit, extent };
