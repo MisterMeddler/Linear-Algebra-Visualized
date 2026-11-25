@@ -1,4 +1,4 @@
-/** @import { Matrix } from 'mathjs'; */
+/** @import { Matrix } from 'mathjs' */
 
 import { identityMatrix } from '../math.js';
 import { gridElement } from '../../index.js';

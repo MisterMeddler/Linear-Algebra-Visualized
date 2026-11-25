@@ -105,6 +105,11 @@ h1, h2 {
   background-color: var(--surface);
 }
 
+.matrix.active {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+
 /*
   Left/Right Matrix Brackets:
   Uses pseudo-elements and absolute positions to match the height of the matrix containers
@@ -285,4 +290,9 @@ footer {
   border-top: 2px solid var(--border);
   
   color: var(--text-muted);
+}
+
+#matrix-input-error {
+  min-height: 1.2em;
+  color: #b00020;
 }

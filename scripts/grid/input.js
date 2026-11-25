@@ -1,7 +1,9 @@
 import { gridElement } from '../../index.js';
 import { inputMatrices, activeInputMatrixIndex, animationPlaying } from '../global_state.js';
+import { updateMatrixInputValues } from '../matrices/update.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
 import { renderGrid, setGridBasisMatrix } from './grid.js';
+
 
 // State
 
@@ -88,6 +90,8 @@ function onGridPointermove(ev) {
 
   inputMatrix.set([0, selectedColumn], pointerX);
   inputMatrix.set([1, selectedColumn], pointerY);
+
+  updateMatrixInputValues();
 
   setGridBasisMatrix(inputMatrix);
   renderGrid();

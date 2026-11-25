@@ -6,9 +6,29 @@ import {
   onEigenvectorsButtonClick
 } from './scripts/buttons.js';
 import { identityMatrix } from './scripts/math.js';
+import {
+  onMatrixInputFocus,
+  onMatrixInputInput,
+  onMatrixInputKeydown,
+  setInitialMatrixInputValues
+} from './scripts/matrices/setup.js';
 
 
 // HTML Elements
+
+/** @type {HTMLDivElement[]} */
+const matrixElements = [];
+for (const element of document.getElementsByClassName('matrix')) {
+  matrixElements.push(/** @type {HTMLInputElement} */ (element));
+}
+
+/** @type {HTMLInputElement[]} */
+const matrixInputElements = [];
+for (const element of document.getElementsByClassName('matrix-input')) {
+  matrixInputElements.push(/** @type {HTMLInputElement} */ (element));
+}
+
+const inputErrorElement =/** @type {HTMLParagraphElement} */ (document.getElementById('matrix-input-error'));
 
 const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
 
@@ -19,6 +39,12 @@ const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElement
 
 // Event Listeners
 
+for (const matrixInputElement of matrixInputElements) {
+  matrixInputElement.addEventListener('focus', onMatrixInputFocus);
+  matrixInputElement.addEventListener('input', onMatrixInputInput);
+  matrixInputElement.addEventListener('keydown', onMatrixInputKeydown);
+}
+
 gridElement.addEventListener('pointerdown', onGridPointerdown);
 gridElement.addEventListener('lostpointercapture', onGridLostPointercapture);
 
@@ -27,10 +53,20 @@ determinantButton.addEventListener('click', onDeterminantButtonClick);
 eigenvectorsButton.addEventListener('click', onEigenvectorsButtonClick);
 
 
-// Visible Setup
+// Setup
+
+setInitialMatrixInputValues(matrixInputElements);
 
 setGridBasisMatrix(identityMatrix());
 renderGrid();
 
 
-export { gridElement, animateButton, determinantButton, eigenvectorsButton };
+export {
+  matrixElements,
+  matrixInputElements,
+  inputErrorElement,
+  gridElement,
+  animateButton,
+  determinantButton,
+  eigenvectorsButton
+};
