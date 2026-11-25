@@ -18,10 +18,10 @@ TODO: Make video and link here.
 
 | Name | Role | GitHub Username |
 |------|------|-----------------|
-| Talon | Product Manager / Graphics | talon-svc |
-| Isaac | UI/UX Designer / HTML and CSS | i-peebles |
-| Wesley | Operations Engineer / Architecture and State Management | mistermeddler |
-| Arlen | Project Coordinator / Core Logic and QA | arlenhills |
+| Talon | Product Manager / Graphics | @talon-svc |
+| Isaac | UI/UX Designer / HTML and CSS | @i-peebles |
+| Wesley | Operations Engineer / Architecture and State Management | @mistermeddler |
+| Arlen | Project Coordinator / Core Logic and QA | @arlenhills |
 
 ---
 
