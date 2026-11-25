@@ -8,14 +8,12 @@ A webapp for helping learners visualize linear algebra operations for improving 
 
 ## 👥 Group Members / Contributors
 
-
 | Name | Role | GitHub Username |
 |------|------|-----------------|
 | Talon | Product Manager / Graphics | talon-svc |
 | Isaac | UI/UX Designer / HTML and CSS | i-peebles |
 | Wesley | Operations Engineer / Architecture and State Management | mistermeddler |
 | Arlen | Project Coordinator / Core Logic and QA | arlenhills |
-
 
 ---
 
@@ -30,7 +28,6 @@ A webapp for helping learners visualize linear algebra operations for improving 
 - A coordinate plane that can render any 2x2 basis matrix, including its
   determinant and eigenvectors, with intuitively draggable basis vectors.
 - A 2x2 matrix input that draws the identity matrix at startup and saves and redraws valid entries as you type, leave a field, or press Enter. Invalid entries rejected.
-
 
 ---
 
@@ -77,7 +74,6 @@ quarter.
 | Nov 23–29 | Add Animate controls, determinant and eigenvector rendering, and sequential animation of multiple matrices to complete the MVP. Begin stretch goals if ahead. | Isaac, Talon | Pending |
 | Nov 30–Dec 6 | Finish stretch work as time allows, resolve remaining issues, test deployment, complete documentation, deploy, and submit. | Wesley, Arlen | Pending |
 | Dec 7–10 | Reserve time for unforeseen submission issues. | Team | Pending |
-
 
 ---
 
