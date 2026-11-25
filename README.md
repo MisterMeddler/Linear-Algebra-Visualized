@@ -2,8 +2,8 @@
 
 ## 📘 Linear Algebra Visualized
 
-A webapp for helping learners visualize linear algebra operations for improving
-intuitive understanding and general enjoyment.
+A web application that helps learners visualize linear algebra
+concepts&mdash;for intuitive understanding and general enjoyment.
 
 ---
 
