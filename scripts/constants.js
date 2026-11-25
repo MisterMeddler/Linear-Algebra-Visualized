@@ -11,4 +11,10 @@ const ZERO_TOLERANCE = 0.001;
 const MAX_INPUT_VALUE = 5.0;
 const MIN_INPUT_VALUE = -5.0;
 
-export { ZERO_TOLERANCE, MAX_INPUT_VALUE, MIN_INPUT_VALUE };
+/**
+ * The number of decimal places a dragged basis vector is rounded to. Keeps the values shown in the
+ * matrix inputs short and makes them exactly the values used in calculations.
+ */
+const DRAG_DECIMAL_PLACES = 3;
+
+export { ZERO_TOLERANCE, MAX_INPUT_VALUE, MIN_INPUT_VALUE, DRAG_DECIMAL_PLACES };

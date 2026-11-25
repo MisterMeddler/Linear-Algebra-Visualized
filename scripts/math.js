@@ -73,4 +73,17 @@ function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }
 
-export { identityMatrix, realEigenvectors, isScalingMatrix, clamp };
+/**
+ * Round a number to a set number of decimal places.
+ * @param {number} value The number to round.
+ * @param {number} places How many decimal places to keep.
+ * @returns {number} The value rounded to that many decimal places.
+ */
+function roundToDecimals(value, places) {
+  // shift the decimal point right, round to a whole number, then shift it back
+  // dividing at the end (not multiplying by 0.001) avoids results like 4.8500000000000005
+  const factor = 10 ** places;
+  return Math.round(value * factor) / factor;
+}
+
+export { identityMatrix, realEigenvectors, isScalingMatrix, clamp, roundToDecimals };
