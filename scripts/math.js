@@ -61,4 +61,16 @@ function isScalingMatrix(matrix) {
   return (bIsZero && cIsZero && aEqualsD);
 }
 
-export { identityMatrix, realEigenvectors, isScalingMatrix };
+/**
+ * Keep a number inside a range by moving it to the nearest end if it falls outside.
+ * @param {number} value The number to keep in range.
+ * @param {number} min The smallest allowed value.
+ * @param {number} max The largest allowed value.
+ * @returns {number} The value, or min or max if the value is outside the range.
+ */
+function clamp(value, min, max) {
+  // raise the value to at least min, then lower it to at most max
+  return Math.min(Math.max(value, min), max);
+}
+
+export { identityMatrix, realEigenvectors, isScalingMatrix, clamp };
