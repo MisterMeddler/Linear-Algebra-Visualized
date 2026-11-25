@@ -1,7 +1,7 @@
 import { gridElement } from '../../index.js';
-import { inputMatrices, activeInputMatrixIndex, displaySettings } from '../global_state.js';
+import { inputMatrices, activeInputMatrixIndex, animationPlaying } from '../global_state.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
-import { renderGrid } from './render.js';
+import { renderGrid, setGridBasisMatrix } from './grid.js';
 
 // State
 
@@ -22,6 +22,11 @@ let selectedColumn = null;
  * @param {PointerEvent} ev The event information.
  */
 function onGridPointerdown(ev) {
+  // Do not allow input while animating.
+  if (animationPlaying) {
+    return;
+  }
+
   const canvasSize = getCanvasSize(gridElement);
   const pixelsPerUnit = getPixelsPerUnit(canvasSize);
 
@@ -84,7 +89,8 @@ function onGridPointermove(ev) {
   inputMatrix.set([0, selectedColumn], pointerX);
   inputMatrix.set([1, selectedColumn], pointerY);
 
-  renderGrid(gridElement, inputMatrices[activeInputMatrixIndex], displaySettings.showDeterminant, displaySettings.showEigenvectors);
+  setGridBasisMatrix(inputMatrix);
+  renderGrid();
 }
 
 /**
@@ -99,5 +105,6 @@ function onGridLostPointercapture() {
   // Update the state to show that we're no longer dragging a basis vector.
   selectedColumn = null;
 }
+
 
 export { onGridPointerdown, onGridLostPointercapture };

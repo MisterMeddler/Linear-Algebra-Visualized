@@ -1,11 +1,11 @@
 import { onGridPointerdown, onGridLostPointercapture } from './scripts/grid/input.js';
-import { displaySettings } from './scripts/global_state.js';
-import { renderGrid } from './scripts/grid/render.js';
+import { renderGrid, setGridBasisMatrix } from './scripts/grid/grid.js';
 import {
   onAnimateButtonClick,
   onDeterminantButtonClick,
   onEigenvectorsButtonClick
 } from './scripts/buttons.js';
+import { identityMatrix } from './scripts/math.js';
 
 
 // HTML Elements
@@ -29,14 +29,8 @@ eigenvectorsButton.addEventListener('click', onEigenvectorsButtonClick);
 
 // Visible Setup
 
-renderGrid(
-  gridElement,
-  math.matrix([
-    [1, 0],
-    [0, 1]
-  ]),
-  displaySettings.showDeterminant,
-  displaySettings.showEigenvectors
-);
+setGridBasisMatrix(identityMatrix());
+renderGrid();
+
 
 export { gridElement, animateButton, determinantButton, eigenvectorsButton };

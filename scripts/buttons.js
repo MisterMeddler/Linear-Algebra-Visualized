@@ -1,70 +1,56 @@
+import {animationPlaying, setAnimationPlaying } from './global_state.js';
+import {  animateButton, determinantButton, eigenvectorsButton } from '../index.js';
+import { onGridLostPointercapture } from './grid/input.js';
+import { startAnimation, stopAnimation } from './grid/animate.js';
 import {
-  inputMatrices, activeInputMatrixIndex,
-  animationPlaying, setAnimationPlaying,
-  displaySettings
-} from './global_state.js';
-import { gridElement, animateButton, determinantButton, eigenvectorsButton } from '../index.js';
-import { renderGrid } from './grid/render.js';
+  renderGrid,
+  showDeterminant, toggleShowDeterminant,
+  showEigenvectors, toggleShowEigenvectors
+} from './grid/grid.js';
 
 /**
  * Called when the user clicks the Animate button.
- * @param {PointerEvent} ev The event information.
  */
-function onAnimateButtonClick(ev) {
+function onAnimateButtonClick() {
   setAnimationPlaying(!animationPlaying);
   
   animateButton.classList.toggle('active', animationPlaying);
   
   // If the animation just started:
   if (animationPlaying) {
-    // TODO: Add animation logic.
+    // Disconnect any basis vector drag that is in progress.
+    onGridLostPointercapture();
+
+    // Start the animation.
+    startAnimation();
   }
   // If the animation was just canceled:
   else {
-    // TODO: Add animation logic.
+    // Stop the animation.
+    stopAnimation();
   }
 }
 
 /**
  * Called when the user clicks the Determinant button.
- * @param {PointerEvent} ev The event information.
  */
-function onDeterminantButtonClick(ev) {
-  displaySettings.showDeterminant = !displaySettings.showDeterminant;
+function onDeterminantButtonClick() {
+  toggleShowDeterminant();
 
-  determinantButton.classList.toggle('active', displaySettings.showDeterminant);
+  determinantButton.classList.toggle('active', showDeterminant);
 
-  // Don't update the grid if the animation is playing; the animation will re-render it on the next
-  // frame.
-  if (!animationPlaying) {
-    renderGrid(
-      gridElement,
-      inputMatrices[activeInputMatrixIndex], 
-      displaySettings.showDeterminant,
-      displaySettings.showEigenvectors
-    );
-  }
+  renderGrid();
 }
 
 /**
  * Called when the user clicks the Eigenvectors button.
- * @param {PointerEvent} ev The event information.
  */
-function onEigenvectorsButtonClick(ev) {
-  displaySettings.showEigenvectors = !displaySettings.showEigenvectors;
+function onEigenvectorsButtonClick() {
+  toggleShowEigenvectors();
 
-  eigenvectorsButton.classList.toggle('active', displaySettings.showEigenvectors);
+  eigenvectorsButton.classList.toggle('active', showEigenvectors);
 
-  // Don't update the grid if the animation is playing; the animation will re-render it on the next
-  // frame.
-  if (!animationPlaying) {
-    renderGrid(
-      gridElement,
-      inputMatrices[activeInputMatrixIndex], 
-      displaySettings.showDeterminant,
-      displaySettings.showEigenvectors
-    );
-  }
+  renderGrid();
 }
 
 export { onAnimateButtonClick, onDeterminantButtonClick, onEigenvectorsButtonClick };

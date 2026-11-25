@@ -1,3 +1,8 @@
+/* 
+ * This file is INTERNAL to the grid library and should not be imported outside of the `grid/`
+ * directory.
+ */
+
 /**
  * The size of the given canvas.
  * @param {HTMLCanvasElement} canvas The canvas to find the size of.

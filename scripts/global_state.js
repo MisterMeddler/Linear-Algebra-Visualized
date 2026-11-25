@@ -1,3 +1,5 @@
+// import { identityMatrix } from './math.js';
+
 import { identityMatrix } from './math.js';
 
 
@@ -35,18 +37,8 @@ function setAnimationPlaying(value) {
 }
 
 
-/**
- * Canvas grid display settings
- */
-const displaySettings = {
-  showDeterminant: false,
-  showEigenvectors: false
-};
-
-
 export {
   inputMatrices,
   activeInputMatrixIndex, setActiveInputMatrixIndex,
-  animationPlaying, setAnimationPlaying,
-  displaySettings
+  animationPlaying, setAnimationPlaying
 };
