@@ -48,15 +48,16 @@ intuition for linear algebra and gain confidence as they continue learning.
 The following features will be delivered by the end of the quarter.
 
 - **Matrix Input**
-  - An interface for the user to enter integers and decimal numbers into one or more 2x2 matrices to represent a linear transformation.
+  - An interface for the user to enter integers and decimal numbers into one or
+    more 2x2 matrices to represent a linear transformation.
 - **Coordinate Plane Visualization**
   - A coordinate plane to represent the transformation denoted by the matrix
-  input, with draggable basis vectors providing an alternative input to number
-  entry.
+    input, with draggable basis vectors providing an alternative input to number
+    entry.
 - **Grid Animation**
   - An “Animate” button that shows the given linear transformations smoothly
-  applied one by one, with settings to show the transformation’s determinant and
-  eigenvectors throughout the animation.
+    applied one by one, with settings to show the transformation’s determinant
+    and eigenvectors throughout the animation.
 
 ### Stretch Goals
 
