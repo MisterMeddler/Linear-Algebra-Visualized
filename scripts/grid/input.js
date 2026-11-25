@@ -1,8 +1,8 @@
 import { gridElement } from '../../index.js';
 import { inputMatrices, activeInputMatrixIndex } from '../global_state.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
-import { clamp } from '../math.js';
-import { MIN_INPUT_VALUE, MAX_INPUT_VALUE } from '../constants.js';
+import { clamp, roundToDecimals } from '../math.js';
+import { MIN_INPUT_VALUE, MAX_INPUT_VALUE, DRAG_DECIMAL_PLACES } from '../constants.js';
 
 // State
 
@@ -82,10 +82,19 @@ function onGridPointermove(ev) {
   // The matrix currently accepting input.
   const inputMatrix = inputMatrices[activeInputMatrixIndex];
 
-  // The vector's new x- and y-coordinates, kept inside the allowed input range so that the
-  // text fields only ever show values they would accept.
-  const targetX = clamp(pointerX, MIN_INPUT_VALUE, MAX_INPUT_VALUE);
-  const targetY = clamp(pointerY, MIN_INPUT_VALUE, MAX_INPUT_VALUE);
+  // The vector's new x- and y-coordinates. Each step below adjusts them before they are stored.
+  let targetX = pointerX;
+  let targetY = pointerY;
+
+  // Round to a fixed number of decimal places so that the text fields show exactly the values
+  // used in calculations.
+  targetX = roundToDecimals(targetX, DRAG_DECIMAL_PLACES);
+  targetY = roundToDecimals(targetY, DRAG_DECIMAL_PLACES);
+
+  // Keep the coordinates inside the allowed input range so that the text fields only ever show
+  // values they would accept. This is done last so that dragging past the edge gives exactly 5.
+  targetX = clamp(targetX, MIN_INPUT_VALUE, MAX_INPUT_VALUE);
+  targetY = clamp(targetY, MIN_INPUT_VALUE, MAX_INPUT_VALUE);
 
   inputMatrix.set([0, selectedColumn], targetX);
   inputMatrix.set([1, selectedColumn], targetY);
