@@ -37,4 +37,11 @@ const displaySettings = {
   showEigenvectors: false
 };
 
-export { inputMatrices, activeInputMatrixIndex, setActiveInputMatrixIndex, displaySettings, animationRunning };
+/**
+ * Grid input settings
+ */
+const inputSettings = {
+  snapToGrid: false
+};
+
+export { inputMatrices, activeInputMatrixIndex, setActiveInputMatrixIndex, displaySettings, animationRunning, inputSettings };

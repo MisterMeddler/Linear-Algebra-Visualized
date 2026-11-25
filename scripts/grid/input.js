@@ -1,8 +1,8 @@
 import { gridElement } from '../../index.js';
-import { inputMatrices, activeInputMatrixIndex } from '../global_state.js';
+import { inputMatrices, activeInputMatrixIndex, inputSettings } from '../global_state.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
-import { clamp, roundToDecimals } from '../math.js';
-import { MIN_INPUT_VALUE, MAX_INPUT_VALUE, DRAG_DECIMAL_PLACES } from '../constants.js';
+import { clamp, roundToDecimals, snapToInterval } from '../math.js';
+import { MIN_INPUT_VALUE, MAX_INPUT_VALUE, DRAG_DECIMAL_PLACES, SNAP_INTERVAL } from '../constants.js';
 
 // State
 
@@ -85,6 +85,13 @@ function onGridPointermove(ev) {
   // The vector's new x- and y-coordinates. Each step below adjusts them before they are stored.
   let targetX = pointerX;
   let targetY = pointerY;
+
+  // If snapping is turned on, move the coordinates to the nearest snap point first. The rounding
+  // and clamping below leave snapped values unchanged.
+  if (inputSettings.snapToGrid) {
+    targetX = snapToInterval(targetX, SNAP_INTERVAL);
+    targetY = snapToInterval(targetY, SNAP_INTERVAL);
+  }
 
   // Round to a fixed number of decimal places so that the text fields show exactly the values
   // used in calculations.
