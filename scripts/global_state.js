@@ -1,5 +1,3 @@
-// import { identityMatrix } from './math.js';
-
 import { identityMatrix } from './math.js';
 
 
