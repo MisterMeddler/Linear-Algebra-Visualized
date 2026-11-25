@@ -111,7 +111,10 @@ gridElement.addEventListener('matrixchange', () => {
   matrices[activeInputMatrixIndex].entries = entries.map((row) => [...row]);
   matrixInputs[activeInputMatrixIndex].forEach((input, index) => {
     input.value = entries[Math.floor(index / 2)][index % 2].toString();
+    input.removeAttribute('aria-invalid');
   });
+  // a drag always gives valid values, so clear any old error
+  inputError.textContent = '';
   drawMatrix(matrices);
 });
 
