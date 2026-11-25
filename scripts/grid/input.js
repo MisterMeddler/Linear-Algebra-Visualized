@@ -1,6 +1,8 @@
 import { gridElement } from '../../index.js';
 import { inputMatrices, activeInputMatrixIndex } from '../global_state.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
+import { clamp } from '../math.js';
+import { MIN_INPUT_VALUE, MAX_INPUT_VALUE } from '../constants.js';
 
 // State
 
@@ -80,8 +82,13 @@ function onGridPointermove(ev) {
   // The matrix currently accepting input.
   const inputMatrix = inputMatrices[activeInputMatrixIndex];
 
-  inputMatrix.set([0, selectedColumn], pointerX);
-  inputMatrix.set([1, selectedColumn], pointerY);
+  // The vector's new x- and y-coordinates, kept inside the allowed input range so that the
+  // text fields only ever show values they would accept.
+  const targetX = clamp(pointerX, MIN_INPUT_VALUE, MAX_INPUT_VALUE);
+  const targetY = clamp(pointerY, MIN_INPUT_VALUE, MAX_INPUT_VALUE);
+
+  inputMatrix.set([0, selectedColumn], targetX);
+  inputMatrix.set([1, selectedColumn], targetY);
 
   gridElement.dispatchEvent(new Event('matrixchange'));
 }
