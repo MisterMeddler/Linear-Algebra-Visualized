@@ -17,4 +17,10 @@ const MIN_INPUT_VALUE = -5.0;
  */
 const DRAG_DECIMAL_PLACES = 3;
 
-export { ZERO_TOLERANCE, MAX_INPUT_VALUE, MIN_INPUT_VALUE, DRAG_DECIMAL_PLACES };
+/**
+ * The spacing that dragged basis vectors snap to when snapping is turned on. Divides
+ * MAX_INPUT_VALUE evenly, so the edge of the input range is always a snap point.
+ */
+const SNAP_INTERVAL = 0.5;
+
+export { ZERO_TOLERANCE, MAX_INPUT_VALUE, MIN_INPUT_VALUE, DRAG_DECIMAL_PLACES, SNAP_INTERVAL };

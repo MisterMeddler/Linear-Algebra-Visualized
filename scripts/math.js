@@ -86,4 +86,18 @@ function roundToDecimals(value, places) {
   return Math.round(value * factor) / factor;
 }
 
-export { identityMatrix, realEigenvectors, isScalingMatrix, clamp, roundToDecimals };
+/**
+ * Move a number to the nearest multiple of an interval, such as the nearest 0.5.
+ * @param {number} value The number to snap.
+ * @param {number} interval The spacing between snap points.
+ * @returns {number} The multiple of the interval closest to the value.
+ */
+function snapToInterval(value, interval) {
+  // count how many intervals fit in the value and round to a whole count,
+  // then divide by the number of intervals per unit (2 for 0.5)
+  // dividing (not multiplying by the interval) keeps intervals like 0.1 from giving 0.30000000000000004
+  const steps = Math.round(value / interval);
+  return steps / (1 / interval);
+}
+
+export { identityMatrix, realEigenvectors, isScalingMatrix, clamp, roundToDecimals, snapToInterval };
