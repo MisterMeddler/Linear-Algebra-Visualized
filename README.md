@@ -2,7 +2,8 @@
 
 ## 📘 Linear Algebra Visualized
 
-A webapp for helping learners visualize linear algebra operations for improving intuitive understanding and general enjoyment.
+A webapp for helping learners visualize linear algebra operations for improving
+intuitive understanding and general enjoyment.
 
 ---
 
@@ -19,7 +20,14 @@ A webapp for helping learners visualize linear algebra operations for improving 
 
 ## 🧭 Brief Background About the Project
 
-**Linear algebra is hard.** It makes strange new connections between algebraic and geometric concepts that many college students (ourselves included) find difficult to understand. We firmly believe that visual interaction with mathematical objects is a great way to gain intuition for them. Inspired by 3Blue1Brown and https://shad.io/MatVis/, this project will build on existing visualizations by adding direct matrix input, smooth animations, and transformation sequences. By interacting with the graph, students can build intuition for linear algebra and gain confidence as they continue learning.
+**Linear algebra is hard.** It makes strange new connections between algebraic
+and geometric concepts that many college students (ourselves included) find
+difficult to understand. We firmly believe that visual interaction with
+mathematical objects is a great way to gain intuition for them. Inspired by
+3Blue1Brown and https://shad.io/MatVis/, this project will build on existing
+visualizations by adding direct matrix input, smooth animations, and
+transformation sequences. By interacting with the graph, students can build
+intuition for linear algebra and gain confidence as they continue learning.
 
 ---
 
@@ -27,7 +35,9 @@ A webapp for helping learners visualize linear algebra operations for improving 
 
 - A coordinate plane that can render any 2x2 basis matrix, including its
   determinant and eigenvectors, with intuitively draggable basis vectors.
-- A 2x2 matrix input that draws the identity matrix at startup and saves and redraws valid entries as you type, leave a field, or press Enter. Invalid entries rejected.
+- A 2x2 matrix input that draws the identity matrix at startup and saves and
+  redraws valid entries as you type, leave a field, or press Enter. Invalid
+  entries rejected.
 
 ---
 
@@ -40,14 +50,18 @@ The following features will be delivered by the end of the quarter.
 - **Matrix Input**
   - An interface for the user to enter integers and decimal numbers into one or more 2x2 matrices to represent a linear transformation.
 - **Coordinate Plane Visualization**
-  - A coordinate plane to represent the transformation denoted by the matrix input, with draggable basis vectors providing an alternative input to number entry.
+  - A coordinate plane to represent the transformation denoted by the matrix
+  input, with draggable basis vectors providing an alternative input to number
+  entry.
 - **Grid Animation**
-  - An “Animate” button that shows the given linear transformations smoothly applied one by one, with settings to show the transformation’s determinant and eigenvectors throughout the animation.
+  - An “Animate” button that shows the given linear transformations smoothly
+  applied one by one, with settings to show the transformation’s determinant and
+  eigenvectors throughout the animation.
 
 ### Stretch Goals
 
-The following features would enhance the application but may not be achieved within the
-quarter.
+The following features would enhance the application but may not be achieved
+within the quarter.
 
 - **Gauss-Jordan Elimination Demonstration**
 
@@ -109,7 +123,8 @@ commands and the entry page will be confirmed once development begins.
 
 ### Running Tests
 
-Tests use Node's built-in test runner. Test files go in 'tests/' and are named '*.test.js'.
+Tests use Node's built-in test runner. Test files go in 'tests/' and are named
+'*.test.js'.
 
 ```
 npm test
