@@ -39,7 +39,7 @@ function onMatrixInputInput(ev) {
   const matrixInputElement = /** @type {HTMLInputElement} */ (ev.currentTarget);
   const parsedValue = parseEntry(matrixInputElement.value);
 
-  if (parsedValue.value) {
+  if (parsedValue.value !== null) {
     matrixInputElement.removeAttribute('aria-invalid');
     inputErrorElement.textContent = '';
 
