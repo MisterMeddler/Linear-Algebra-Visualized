@@ -45,7 +45,7 @@ function onMatrixInputInput(ev) {
 
     const matrixInputElementIndex = matrixInputElements.indexOf(matrixInputElement);
     inputMatrices[activeInputMatrixIndex].set(
-      [math.floor(matrixInputElementIndex / 2), matrixInputElementIndex % 2],
+      [math.floor(matrixInputElementIndex % 4 / 2), matrixInputElementIndex % 2],
       parsedValue.value
     );
 
