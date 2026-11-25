@@ -6,7 +6,8 @@ import {
   inputMatrices,
   setActiveInputMatrixIndex,
   displaySettings,
-  animationRunning
+  animationRunning,
+  inputSettings
 } from './scripts/global_state.js';
 
 const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
@@ -52,6 +53,7 @@ const matrices = connectMatrixInputs(matrixInputs, inputError, selectMatrix, (up
 const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById('animate-btn'));
 const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
 const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElementById('eigenvectors-btn'));
+const snapButton = /** @type {HTMLButtonElement} */ (document.getElementById('snap-btn'));
 
 
 // Animation Button
@@ -89,6 +91,14 @@ eigenvectorsButton.addEventListener('click', () => {
     displaySettings.showDeterminant, displaySettings.showEigenvectors
   );
   eigenvectorsButton.classList.toggle('active', displaySettings.showEigenvectors);
+});
+
+
+// Snap to Grid Button
+
+snapButton.addEventListener('click', () => {
+  inputSettings.snapToGrid = !inputSettings.snapToGrid;
+  snapButton.classList.toggle('active', inputSettings.snapToGrid);
 });
 
 
