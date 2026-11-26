@@ -129,29 +129,38 @@ A feature is **done** when:
 
 ## 💻 How to Run
 
-### Remote access during demo period.
+### Deployed Application
 
-The application will be publicly accessible through GitHub Pages. A link will be
-available when the project is deployed.
+The application is not yet deployed. It will be deployed via a GitHub Pages link
+when it is ready.
 
-### Local Setup (Planned -Subject to change)
+### Local Setup
 
-The planned process for running the application locally is outlined below. Exact
-commands and the entry page will be confirmed once development begins.
+To run the project locally, follow the instructions below.
 
-1. Install Node.js and npm.
-2. Clone this repository or download and extract its source files.
-3. Open the project folder in VS Code or your preferred editor.
-4. Run `npm install` from the project folder to install dependencies once the
-   project's package setup is available.
-5. Serve the project using VS Code Live Server or another local web server.
-6. Open the local URL provided by the server in your browser.
+#### Installations
+
+- Install Git to get a local copy of the project.
+  - Verify the installation with `git --version`.
+- Install Node.js (with npm) to get development dependencies.
+  - Verify the installation with `npm --version`.
+- Install Visual Studio Code to enhance your development environment.
+- Install software to run a local web server. Options include:
+  - Visual Studio Code's Integrated Browser.
+  - The Live Server extension for Visual Studio Code.
+  - Various npm or Python packages.
+
+#### Setup
+
+- Clone this Git repository with
+  `git clone https://github.com/CS301-F26/Linear-Algebra-Visualized.git` or its
+  SSH counterpart.
+- Open the project directory in Visual Studio Code or your environment of
+  choice.
+- Run `npm install` to install development dependencies.
+- Serve the web page locally with your tool of choice.
+- Open the web server link in a browser.
 
 ### Running Tests
 
-Tests use Node's built-in test runner. Test files go in 'tests/' and are named
-'*.test.js'.
-
-```
-npm test
-```
+Unit tests are run with `npm test`, Node.js's built-in testing framework.
