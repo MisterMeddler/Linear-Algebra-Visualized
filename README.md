@@ -40,11 +40,15 @@ intuition for linear algebra and gain confidence as they continue learning.
 
 ## ⚙️ Current Features
 
-- A coordinate plane that can render any 2x2 basis matrix, including its
-  determinant and eigenvectors, with intuitively draggable basis vectors.
-- A 2x2 matrix input that draws the identity matrix at startup and saves and
-  redraws valid entries as you type, leave a field, or press Enter. Invalid
-  entries rejected.
+- Three 2x2 matrix input boxes for specifying linear transformations.
+- A coordinate plane that visualizes the selected matrix and updates as you
+  type.
+- Draggable basis vectors that provide an alternative visual input method.
+- An animate button that smoothly plays out the three linear transformations in
+  sequence, showing how they combine and affect each other.
+- Display settings to show the transformation's determinant and eigenvectors.
+- An input setting to snap the draggable basis vectors to the gridlines for
+  easy, precise input.
 
 ---
 
