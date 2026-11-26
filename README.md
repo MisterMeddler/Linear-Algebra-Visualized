@@ -82,16 +82,37 @@ within the quarter.
 ## 📅 Week-by-Week Plan
 
 
-| **Week** | **Milestone / Deliverables** | **Owners** | **Evidence (PRs/Links/Demos)** |
-|----------|------------------------------|------------|--------------------------------|
-| Oct 19–25 | Establish communication, set up the environment, and begin design. | Team | Pending |
-| Oct 26–Nov 1 | Lay out HTML, set up matrix input, and prototype the coordinate plane. | Isaac, Arlen, Talon | Pending |
-| Nov 2–8 | Finish matrix input and coordinate plane rendering. | Arlen, Talon | Pending |
-| Nov 9–15 | Add coordinate-plane transformation behavior and connect it to matrix input. | Wesley, Talon | Pending |
-| Nov 16–22 | Add draggable basis vectors and begin multiple-matrix input support. | Wesley, Arlen, Talon | Pending |
-| Nov 23–29 | Add Animate controls, determinant and eigenvector rendering, and sequential animation of multiple matrices to complete the MVP. Begin stretch goals if ahead. | Isaac, Talon | Pending |
-| Nov 30–Dec 6 | Finish stretch work as time allows, resolve remaining issues, test deployment, complete documentation, deploy, and submit. | Wesley, Arlen | Pending |
-| Dec 7–10 | Reserve time for unforeseen submission issues. | Team | Pending |
+| **Week** | **Milestone / Deliverables** | **Owners** | **Evidence** |
+|----------|------------------------------|------------|--------------|
+| Oct 19–25 | Establish communication, set up the environment, and begin design. | Team | [#1], [#15] |
+| Oct 26–Nov 1 | Lay out HTML, set up matrix input, and prototype the coordinate plane. | Isaac, Arlen, Talon | [#8], [#12], [#10] |
+| Nov 2–8 | Finish matrix input and coordinate plane rendering. | Arlen, Talon | [#26], [#17], [#24] |
+| Nov 9–15 | Add coordinate-plane transformation behavior and connect it to matrix input. | Wesley, Talon | [#19] |
+| Nov 16–22 | Add draggable basis vectors and begin multiple-matrix input support. | Wesley, Arlen, Talon | [#34], [#25] |
+| Nov 23–29 | Add Animate controls, determinant and eigenvector rendering, and sequential animation of multiple matrices to complete the MVP. Begin stretch goals if ahead. | Isaac, Talon | [#39], [#27], [#38], [#50] |
+| Nov 30–Dec 6 | Finish stretch work as time allows, resolve remaining issues, test deployment, complete documentation, deploy, and submit. | Wesley, Arlen | \[Future\] |
+| Dec 7–10 | Reserve time for unforeseen submission issues. | Team | \[Future\] |
+
+[#1]: https://github.com/CS301-F26/Linear-Algebra-Visualized/issues/1
+[#15]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/15
+
+[#8]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/8
+[#12]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/12
+[#10]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/10
+
+[#17]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/17
+[#26]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/26
+[#24]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/24
+
+[#19]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/19
+
+[#34]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/34
+[#25]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/25
+
+[#39]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/39
+[#27]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/27
+[#38]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/38
+[#50]: https://github.com/CS301-F26/Linear-Algebra-Visualized/pull/50
 
 ---
 
