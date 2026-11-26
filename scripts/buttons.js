@@ -1,5 +1,5 @@
 import {animationPlaying, setAnimationPlaying } from './global_state.js';
-import {  animateButton, determinantButton, eigenvectorsButton } from '../index.js';
+import { animateButton, determinantButton, eigenvectorsButton } from '../index.js';
 import { onGridLostPointercapture } from './grid/input.js';
 import { startAnimation, stopAnimation } from './grid/animate.js';
 import {
@@ -13,7 +13,7 @@ import {
  */
 function onAnimateButtonClick() {
   setAnimationPlaying(!animationPlaying);
-  
+
   animateButton.classList.toggle('active', animationPlaying);
   
   // If the animation just started:
