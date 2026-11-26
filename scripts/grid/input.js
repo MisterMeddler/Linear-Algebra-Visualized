@@ -1,6 +1,10 @@
 import { gridElement } from '../../index.js';
-import { inputMatrices, activeInputMatrixIndex } from '../global_state.js';
+import { onAnimateButtonClick } from '../buttons.js';
+import { inputMatrices, activeInputMatrixIndex, animationPlaying } from '../global_state.js';
+import { updateMatrixInputValues } from '../matrices/update.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
+import { renderGrid, setGridBasisMatrix } from './grid.js';
+
 
 // State
 
@@ -21,6 +25,11 @@ let selectedColumn = null;
  * @param {PointerEvent} ev The event information.
  */
 function onGridPointerdown(ev) {
+  // If the animation is playing, stop it as if the user pressed the Animate button.
+  if (animationPlaying) {
+    onAnimateButtonClick();
+  }
+
   const canvasSize = getCanvasSize(gridElement);
   const pixelsPerUnit = getPixelsPerUnit(canvasSize);
 
@@ -83,7 +92,10 @@ function onGridPointermove(ev) {
   inputMatrix.set([0, selectedColumn], pointerX);
   inputMatrix.set([1, selectedColumn], pointerY);
 
-  gridElement.dispatchEvent(new Event('matrixchange'));
+  updateMatrixInputValues();
+
+  setGridBasisMatrix(inputMatrix);
+  renderGrid();
 }
 
 /**
@@ -91,7 +103,7 @@ function onGridPointermove(ev) {
  * 
  * Frees the mouse movement tracker and resets the dragging state.
  */
-function onGridLostpointercapture() {
+function onGridLostPointercapture() {
   // Stop tracking pointer movement.
   gridElement.removeEventListener('pointermove', onGridPointermove);
 
@@ -99,4 +111,5 @@ function onGridLostpointercapture() {
   selectedColumn = null;
 }
 
-export { onGridPointerdown, onGridLostpointercapture };
+
+export { onGridPointerdown, onGridLostPointercapture };

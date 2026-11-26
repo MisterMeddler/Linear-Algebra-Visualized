@@ -61,4 +61,16 @@ function isScalingMatrix(matrix) {
   return (bIsZero && cIsZero && aEqualsD);
 }
 
-export { identityMatrix, realEigenvectors, isScalingMatrix };
+/**
+ * The linear interpolation between `a` and `b` at time `t`.
+ * @param {number} a The starting value at `t == 0`.
+ * @param {number} b The ending value at `t == 1`.
+ * @param {number} t The progress between `a` and `b`. On the interval [0, 1].
+ */
+function lerp(a, b, t) {
+  // The starting value `a` plus the necessary travel distance `b - a` times the progress along that
+  // distance, `t`.
+  return a + (b - a) * t;
+}
+
+export { identityMatrix, realEigenvectors, isScalingMatrix, lerp };

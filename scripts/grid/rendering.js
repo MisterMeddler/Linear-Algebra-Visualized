@@ -1,3 +1,8 @@
+/* 
+ * This file is INTERNAL to the grid library and should not be imported outside of the `grid/`
+ * directory.
+ */
+
 /** @import { Matrix } from 'mathjs' */
 
 import { identityMatrix, realEigenvectors, isScalingMatrix } from '../math.js';
@@ -6,12 +11,15 @@ import { ZERO_TOLERANCE } from '../constants.js';
 
 /**
  * Render a coordinate grid on the given `<canvas>` element with the given basis matrix.
+ * 
+ * Do not call this function directly from consuming code; instead, use `renderGrid` from 'grid.js'
+ * to automatically apply saved configuration.
  * @param {HTMLCanvasElement} canvas The `<canvas>` element on which to render the grid.
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
  * @param {boolean} showDeterminant Whether to show a parallelogram representing the determinant.
  * @param {boolean} showEigenvectors Whether to show lines along the real eigenvectors.
-*/
-function renderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) {
+ */
+function rawRenderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) {
   // Get the `<canvas>` element's context, which is necessary for drawing on it.
   const context = canvas.getContext('2d');
   if (context === null) {
@@ -299,4 +307,4 @@ function renderVector(context, pixelsPerUnit, vector, line_color) {
   context.stroke();
 }
 
-export { renderGrid };
+export { rawRenderGrid };
