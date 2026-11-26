@@ -1,54 +1,37 @@
-import { onGridPointerdown, onGridLostpointercapture } from './scripts/grid/input.js';
-import { renderGrid } from './scripts/grid/render.js';
-import { connectMatrixInputs } from './scripts/matrix-input.js';
+import { onGridPointerdown, onGridLostPointercapture } from './scripts/grid/input.js';
+import { renderGrid, setGridBasisMatrix } from './scripts/grid/grid.js';
 import {
-  activeInputMatrixIndex,
-  inputMatrices,
-  setActiveInputMatrixIndex,
-  displaySettings,
-  animationRunning,
-  inputSettings
-} from './scripts/global_state.js';
+  onAnimateButtonClick,
+  onDeterminantButtonClick,
+  onEigenvectorsButtonClick,
+  onSnapButtonClick
+} from './scripts/buttons.js';
+import { identityMatrix } from './scripts/math.js';
+import {
+  onMatrixInputFocus,
+  onMatrixInputInput,
+  onMatrixInputKeydown,
+  setInitialMatrixInputValues
+} from './scripts/matrices/setup.js';
+
+
+// HTML Elements
+
+/** @type {HTMLDivElement[]} */
+const matrixElements = [];
+for (const element of document.getElementsByClassName('matrix')) {
+  matrixElements.push(/** @type {HTMLInputElement} */ (element));
+}
+
+/** @type {HTMLInputElement[]} */
+const matrixInputElements = [];
+for (const element of document.getElementsByClassName('matrix-input')) {
+  matrixInputElements.push(/** @type {HTMLInputElement} */ (element));
+}
+
+const inputErrorElement =/** @type {HTMLParagraphElement} */ (document.getElementById('matrix-input-error'));
 
 const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
-const matrixIds = ['matrix-one', 'matrix-two', 'matrix-three'];
-const matrixInputs = matrixIds.map((id) => {
-  const container = document.getElementById(id);
-  if (container === null) {
-    throw new Error(`The ${id} input container is missing.`);
-  }
-  return /** @type {NodeListOf<HTMLInputElement>} */ (
-    container.querySelectorAll('.matrix-input')
-  );
-});
-const inputError = document.getElementById('matrix-input-error');
-if (inputError === null) {
-  throw new Error('The matrix input error message element is missing.');
-}
-/** @param {{ entries: number[][] }[]} matrixList */
-function drawMatrix(matrixList) {
-  const entries = matrixList[activeInputMatrixIndex].entries;
-  const basisMatrix = math.matrix(entries);
-  inputMatrices[activeInputMatrixIndex] = basisMatrix;
-  renderGrid(gridElement, basisMatrix, displaySettings.showDeterminant, displaySettings.showEigenvectors);
-  matrixIds.forEach((id, index) => {
-    const container = document.getElementById(id);
-    container?.classList.toggle('active', index === activeInputMatrixIndex);
-  });
-}
-
-function selectMatrix(index) {
-  setActiveInputMatrixIndex(index);
-  drawMatrix(matrices);
-}
-
-/** @type {{ entries: number[][] }[]} */
-const matrices = connectMatrixInputs(matrixInputs, inputError, selectMatrix, (updatedMatrices, index) => {
-  setActiveInputMatrixIndex(index);
-  inputMatrices[index] = math.matrix(updatedMatrices[index].entries);
-  drawMatrix(updatedMatrices);
-});
-// Button references
 
 const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById('animate-btn'));
 const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
@@ -56,67 +39,38 @@ const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElement
 const snapButton = /** @type {HTMLButtonElement} */ (document.getElementById('snap-btn'));
 
 
-// Animation Button
-
-animateButton.addEventListener('click', () => {
-  animationRunning.currentlyAnimating = !animationRunning.currentlyAnimating;
-
-  //Animation functionality goes here
-
-  animateButton.classList.toggle('active', animationRunning.currentlyAnimating);
-});
-
-
-// Determinant Button
-
-determinantButton.addEventListener('click', () => {
-  displaySettings.showDeterminant = !displaySettings.showDeterminant;
-
-  renderGrid(
-    gridElement, inputMatrices[activeInputMatrixIndex],
-    displaySettings.showDeterminant,
-    displaySettings.showEigenvectors
-  );
-
-  determinantButton.classList.toggle('active', displaySettings.showDeterminant);
-});
-
-
-// Eigenvectors Button
-
-eigenvectorsButton.addEventListener('click', () => {
-  displaySettings.showEigenvectors = !displaySettings.showEigenvectors;
-  renderGrid(
-    gridElement, inputMatrices[activeInputMatrixIndex],
-    displaySettings.showDeterminant, displaySettings.showEigenvectors
-  );
-  eigenvectorsButton.classList.toggle('active', displaySettings.showEigenvectors);
-});
-
-
-// Snap to Grid Button
-
-snapButton.addEventListener('click', () => {
-  inputSettings.snapToGrid = !inputSettings.snapToGrid;
-  snapButton.classList.toggle('active', inputSettings.snapToGrid);
-});
-
-
 // Event Listeners
 
-gridElement.addEventListener('pointerdown', onGridPointerdown);
-gridElement.addEventListener('lostpointercapture', onGridLostpointercapture);
-gridElement.addEventListener('matrixchange', () => {
-  const entries = /** @type {number[][]} */ (inputMatrices[activeInputMatrixIndex].toArray());
-  matrices[activeInputMatrixIndex].entries = entries.map((row) => [...row]);
-  matrixInputs[activeInputMatrixIndex].forEach((input, index) => {
-    input.value = entries[Math.floor(index / 2)][index % 2].toString();
-    input.removeAttribute('aria-invalid');
-  });
-  // a drag always gives valid values, so clear any old error
-  inputError.textContent = '';
-  drawMatrix(matrices);
-});
+for (const matrixInputElement of matrixInputElements) {
+  matrixInputElement.addEventListener('focus', onMatrixInputFocus);
+  matrixInputElement.addEventListener('input', onMatrixInputInput);
+  matrixInputElement.addEventListener('keydown', onMatrixInputKeydown);
+}
 
-drawMatrix(matrices);
-export { gridElement };
+gridElement.addEventListener('pointerdown', onGridPointerdown);
+gridElement.addEventListener('lostpointercapture', onGridLostPointercapture);
+
+animateButton.addEventListener('click', onAnimateButtonClick);
+determinantButton.addEventListener('click', onDeterminantButtonClick);
+eigenvectorsButton.addEventListener('click', onEigenvectorsButtonClick);
+snapButton.addEventListener('click', onSnapButtonClick);
+
+
+// Setup
+
+setInitialMatrixInputValues(matrixInputElements);
+
+setGridBasisMatrix(identityMatrix());
+renderGrid();
+
+
+export {
+  matrixElements,
+  matrixInputElements,
+  inputErrorElement,
+  gridElement,
+  animateButton,
+  determinantButton,
+  eigenvectorsButton,
+  snapButton
+};

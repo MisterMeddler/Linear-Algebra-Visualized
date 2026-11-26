@@ -62,6 +62,18 @@ function isScalingMatrix(matrix) {
 }
 
 /**
+ * The linear interpolation between `a` and `b` at time `t`.
+ * @param {number} a The starting value at `t == 0`.
+ * @param {number} b The ending value at `t == 1`.
+ * @param {number} t The progress between `a` and `b`. On the interval [0, 1].
+ */
+function lerp(a, b, t) {
+  // The starting value `a` plus the necessary travel distance `b - a` times the progress along that
+  // distance, `t`.
+  return a + (b - a) * t;
+}
+
+/**
  * Keep a number inside a range by moving it to the nearest end if it falls outside.
  * @param {number} value The number to keep in range.
  * @param {number} min The smallest allowed value.
@@ -100,4 +112,4 @@ function snapToInterval(value, interval) {
   return steps / (1 / interval);
 }
 
-export { identityMatrix, realEigenvectors, isScalingMatrix, clamp, roundToDecimals, snapToInterval };
+export { identityMatrix, realEigenvectors, isScalingMatrix, lerp, clamp, roundToDecimals, snapToInterval };

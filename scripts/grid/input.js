@@ -1,8 +1,12 @@
 import { gridElement } from '../../index.js';
-import { inputMatrices, activeInputMatrixIndex, inputSettings } from '../global_state.js';
+import { onAnimateButtonClick } from '../buttons.js';
+import { inputMatrices, activeInputMatrixIndex, animationPlaying, snapToGrid } from '../global_state.js';
+import { updateMatrixInputValues } from '../matrices/update.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
+import { renderGrid, setGridBasisMatrix } from './grid.js';
 import { clamp, roundToDecimals, snapToInterval } from '../math.js';
 import { MIN_INPUT_VALUE, MAX_INPUT_VALUE, DRAG_DECIMAL_PLACES, SNAP_INTERVAL } from '../constants.js';
+
 
 // State
 
@@ -23,6 +27,11 @@ let selectedColumn = null;
  * @param {PointerEvent} ev The event information.
  */
 function onGridPointerdown(ev) {
+  // If the animation is playing, stop it as if the user pressed the Animate button.
+  if (animationPlaying) {
+    onAnimateButtonClick();
+  }
+
   const canvasSize = getCanvasSize(gridElement);
   const pixelsPerUnit = getPixelsPerUnit(canvasSize);
 
@@ -88,7 +97,7 @@ function onGridPointermove(ev) {
 
   // If snapping is turned on, move the coordinates to the nearest snap point first. The rounding
   // and clamping below leave snapped values unchanged.
-  if (inputSettings.snapToGrid) {
+  if (snapToGrid) {
     targetX = snapToInterval(targetX, SNAP_INTERVAL);
     targetY = snapToInterval(targetY, SNAP_INTERVAL);
   }
@@ -106,7 +115,10 @@ function onGridPointermove(ev) {
   inputMatrix.set([0, selectedColumn], targetX);
   inputMatrix.set([1, selectedColumn], targetY);
 
-  gridElement.dispatchEvent(new Event('matrixchange'));
+  updateMatrixInputValues();
+
+  setGridBasisMatrix(inputMatrix);
+  renderGrid();
 }
 
 /**
@@ -114,7 +126,7 @@ function onGridPointermove(ev) {
  * 
  * Frees the mouse movement tracker and resets the dragging state.
  */
-function onGridLostpointercapture() {
+function onGridLostPointercapture() {
   // Stop tracking pointer movement.
   gridElement.removeEventListener('pointermove', onGridPointermove);
 
@@ -122,4 +134,5 @@ function onGridLostpointercapture() {
   selectedColumn = null;
 }
 
-export { onGridPointerdown, onGridLostpointercapture };
+
+export { onGridPointerdown, onGridLostPointercapture };
