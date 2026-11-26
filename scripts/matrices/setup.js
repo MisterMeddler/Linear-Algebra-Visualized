@@ -6,6 +6,7 @@ import {
 import { inputErrorElement, matrixElements, matrixInputElements,  } from '../../index.js';
 import { renderGrid, setGridBasisMatrix } from '../grid/grid.js';
 import { parseEntry } from '../validation.js';
+import { onAnimateButtonClick } from '../buttons.js';
 
 
 // Event Handlers
@@ -15,6 +16,11 @@ import { parseEntry } from '../validation.js';
  * @param {FocusEvent} ev The event information.
  */
 function onMatrixInputFocus(ev) {
+  // If the animation is playing, stop it as if the user pressed the Animate button.
+  if (animationPlaying) {
+    onAnimateButtonClick();
+  }
+
   const matrixInputElement = /** @type {HTMLInputElement} */ (ev.currentTarget);
   const matrixIndex = math.floor(matrixInputElements.indexOf(matrixInputElement) / 4);
 

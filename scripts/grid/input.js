@@ -1,4 +1,5 @@
 import { gridElement } from '../../index.js';
+import { onAnimateButtonClick } from '../buttons.js';
 import { inputMatrices, activeInputMatrixIndex, animationPlaying } from '../global_state.js';
 import { updateMatrixInputValues } from '../matrices/update.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
@@ -24,9 +25,9 @@ let selectedColumn = null;
  * @param {PointerEvent} ev The event information.
  */
 function onGridPointerdown(ev) {
-  // Do not allow input while animating.
+  // If the animation is playing, stop it as if the user pressed the Animate button.
   if (animationPlaying) {
-    return;
+    onAnimateButtonClick();
   }
 
   const canvasSize = getCanvasSize(gridElement);
