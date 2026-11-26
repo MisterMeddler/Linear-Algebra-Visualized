@@ -1,7 +1,7 @@
 import {animationPlaying, setAnimationPlaying } from './global_state.js';
 import { animateButton, determinantButton, eigenvectorsButton } from '../index.js';
 import { onGridLostPointercapture } from './grid/input.js';
-import { startAnimation, stopAnimation } from './grid/animate.js';
+import { startAnimation, stopAnimation } from './grid/animation.js';
 import {
   renderGrid,
   showDeterminant, toggleShowDeterminant,
