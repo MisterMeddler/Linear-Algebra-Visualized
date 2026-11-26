@@ -1,4 +1,4 @@
-import { gridElement } from '../../index.js';
+import { gridElement, inputErrorElement, matrixInputElements } from '../../index.js';
 import { onAnimateButtonClick } from '../buttons.js';
 import { inputMatrices, activeInputMatrixIndex, animationPlaying, snapToGrid } from '../global_state.js';
 import { updateMatrixInputValues } from '../matrices/update.js';
@@ -116,6 +116,12 @@ function onGridPointermove(ev) {
   inputMatrix.set([1, selectedColumn], targetY);
 
   updateMatrixInputValues();
+
+  // A drag always gives valid values, so clear any error left over from typing.
+  inputErrorElement.textContent = '';
+  for (const element of matrixInputElements) {
+    element.removeAttribute('aria-invalid');
+  }
 
   setGridBasisMatrix(inputMatrix);
   renderGrid();
