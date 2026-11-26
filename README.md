@@ -119,6 +119,7 @@ within the quarter.
 ## 🧠 Definition of Done (DoD)
 
 A feature is **done** when:
+
 - Code is reviewed by two members and merged into `main`.
 - The feature can be demonstrated without breaking existing functionality.
 - All automated tests pass.
