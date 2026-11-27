@@ -31,6 +31,7 @@ for (const element of document.getElementsByClassName('matrix-input')) {
 }
 
 const inputErrorElement =/** @type {HTMLParagraphElement} */ (document.getElementById('matrix-input-error'));
+const resetButton = /** @type {HTMLButtonElement} */ (document.getElementById('reset-btn'));
 
 const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
 
@@ -38,7 +39,6 @@ const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById(
 const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
 const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElementById('eigenvectors-btn'));
 const snapButton = /** @type {HTMLButtonElement} */ (document.getElementById('snap-btn'));
-const resetButton = /** @type {HTMLButtonElement} */ (document.getElementById('reset-btn'));
 
 
 // Event Listeners

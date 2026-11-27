@@ -239,9 +239,7 @@ h1, h2 {
   Adds styling to the canvas buttons
 
 */
-.canvas-controls button {
-  flex: 1;
-
+.control-btn {
   padding: 10px 16px;
   border: 1px solid var(--accent);
   border-radius: 5px;
@@ -260,7 +258,7 @@ h1, h2 {
   Adds a visual feeback of your mouse hovering over a button.
 
 */
-.canvas-controls button:hover {
+.control-btn:hover {
   background-color: var(--accent);
   color: white;
 }
@@ -270,7 +268,7 @@ h1, h2 {
   Changes appearance of a button when it is clicked or active. The active status is a toggle.
   Apperance of button reflects what state it is currently in.
 */
-.canvas-controls button.active {
+.control-btn.active {
   background-color: var(--accent-dark);
   border-color: var(--accent-dark);
   color: white;
@@ -284,36 +282,18 @@ h1, h2 {
   Adds an outline over selected button when naviagting with keyboard functions
   i.e. Tab
 */
-.canvas-controls button:focus-visible {
+.control-btn:focus-visible {
   outline: 2px solid var(--accent-dark);
   outline-offset: 3px;
+}
+
+.canvas-controls button {
+  flex: 1;
 }
 
 #reset-btn {
   /* push to the bottom of the matrix column, inline with the canvas controls */
   margin-top: auto;
-
-  padding: 10px 16px;
-  border: 1px solid var(--accent);
-  border-radius: 5px;
-
-  background-color: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-
-  transition: background-color 0.15s ease,
-              box-shadow 0.15s ease,
-              transform 0.15s ease;
-}
-
-#reset-btn:hover {
-  background-color: var(--accent);
-  color: white;
-}
-
-#reset-btn:focus-visible {
-  outline: 2px solid var(--accent-dark);
-  outline-offset: 3px;
 }
 
 /*
