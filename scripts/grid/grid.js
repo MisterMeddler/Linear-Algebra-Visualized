@@ -24,6 +24,11 @@ let showDeterminant = false;
  */
 let showEigenvectors = false;
 
+/**
+ * Whether dragged basis vectors snap to the grid.
+ */
+let snapToGrid = false;
+
 
 // Setters
 
@@ -51,6 +56,13 @@ function toggleShowEigenvectors() {
   showEigenvectors = !showEigenvectors;
 }
 
+/**
+ * Toggle whether dragged basis vectors snap to the grid.
+ */
+function toggleSnapToGrid() {
+  snapToGrid = !snapToGrid;
+}
+
 
 // Render
 
@@ -68,5 +80,6 @@ export {
   setGridBasisMatrix,
   showDeterminant, toggleShowDeterminant,
   showEigenvectors, toggleShowEigenvectors,
+  snapToGrid, toggleSnapToGrid,
   renderGrid
 };

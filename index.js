@@ -3,7 +3,9 @@ import { renderGrid, setGridBasisMatrix } from './scripts/grid/grid.js';
 import {
   onAnimateButtonClick,
   onDeterminantButtonClick,
-  onEigenvectorsButtonClick
+  onEigenvectorsButtonClick,
+  onSnapButtonClick,
+  onResetButtonClick
 } from './scripts/buttons.js';
 import { identityMatrix } from './scripts/math.js';
 import {
@@ -29,12 +31,14 @@ for (const element of document.getElementsByClassName('matrix-input')) {
 }
 
 const inputErrorElement =/** @type {HTMLParagraphElement} */ (document.getElementById('matrix-input-error'));
+const resetButton = /** @type {HTMLButtonElement} */ (document.getElementById('reset-btn'));
 
 const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
 
 const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById('animate-btn'));
 const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
 const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElementById('eigenvectors-btn'));
+const snapButton = /** @type {HTMLButtonElement} */ (document.getElementById('snap-btn'));
 
 
 // Event Listeners
@@ -51,6 +55,8 @@ gridElement.addEventListener('lostpointercapture', onGridLostPointercapture);
 animateButton.addEventListener('click', onAnimateButtonClick);
 determinantButton.addEventListener('click', onDeterminantButtonClick);
 eigenvectorsButton.addEventListener('click', onEigenvectorsButtonClick);
+snapButton.addEventListener('click', onSnapButtonClick);
+resetButton.addEventListener('click', onResetButtonClick);
 
 
 // Setup
@@ -68,5 +74,7 @@ export {
   gridElement,
   animateButton,
   determinantButton,
-  eigenvectorsButton
+  eigenvectorsButton,
+  snapButton,
+  resetButton
 };
