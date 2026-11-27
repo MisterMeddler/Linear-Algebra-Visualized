@@ -2,6 +2,8 @@
 
 import { identityMatrix } from '../math.js';
 import { gridElement } from '../../index.js';
+import { activeInputMatrixIndex } from '../global_state.js';
+import { MATRIX_COLORS } from '../matrices/colors.js';
 import { rawRenderGrid } from './rendering.js';
 
 
@@ -57,7 +59,8 @@ function toggleShowEigenvectors() {
  * `toggleShowDetermimant`, or `toggleShowEigenvectors`.
  */
 function renderGrid() {
-  rawRenderGrid(gridElement, basisMatrix, showDeterminant, showEigenvectors);
+  const lineColor = MATRIX_COLORS[activeInputMatrixIndex];
+  rawRenderGrid(gridElement, basisMatrix, showDeterminant, showEigenvectors, lineColor);
 }
 
 

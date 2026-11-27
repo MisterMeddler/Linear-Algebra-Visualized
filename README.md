@@ -30,6 +30,7 @@ A webapp for helping learners visualize linear algebra operations for improving 
 - A coordinate plane that can render any 2x2 basis matrix, including its
   determinant and eigenvectors, with intuitively draggable basis vectors.
 - Multiple 2x2 matrix text inputs that sync with the grid as you type.
+- Color-coded matrices (orange, blue, reddish purple) whose colors match the transformed grid lines.
 
 
 ---

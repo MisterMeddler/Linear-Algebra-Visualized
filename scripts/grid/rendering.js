@@ -18,8 +18,9 @@ import { ZERO_TOLERANCE } from '../constants.js';
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
  * @param {boolean} showDeterminant Whether to show a parallelogram representing the determinant.
  * @param {boolean} showEigenvectors Whether to show lines along the real eigenvectors.
+ * @param {string} lineColor The color of the transformed grid lines
  */
-function rawRenderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) {
+function rawRenderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors, lineColor) {
   // Get the `<canvas>` element's context, which is necessary for drawing on it.
   const context = canvas.getContext('2d');
   if (context === null) {
@@ -46,7 +47,7 @@ function rawRenderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors) 
   // identity grid lines for reference
   renderGridLines(context, pixelsPerUnit, identityMatrix(), 1, 'gray');
   // basis grid lines
-  renderGridLines(context, pixelsPerUnit, basis_matrix, 2, 'dodgerblue');
+  renderGridLines(context, pixelsPerUnit, basis_matrix, 2, lineColor);
   // determinant
   if (showDeterminant) {
     renderDeterminant(context, pixelsPerUnit, basis_matrix);
@@ -126,8 +127,9 @@ function renderDeterminant(context, pixelsPerUnit, basis_matrix) {
 
   // style
   context.lineWidth = 3;
-  context.strokeStyle = negative ? 'darkviolet' : 'darkorange';
-  context.fillStyle = negative ? 'plum' : 'gold';
+  // bluish green and yellow so they don't clash with the matrix colors
+  context.strokeStyle = negative ? '#A89A00' : '#009E73';
+  context.fillStyle = negative ? '#F0E442' : '#B3E2D5';
 
   context.beginPath();
 
@@ -174,7 +176,7 @@ function renderEigenvectors(context, pixelsPerUnit, basis_matrix) {
   
   // style
   context.lineWidth = 3;
-  context.strokeStyle = 'deeppink';
+  context.strokeStyle = '#333333';
   context.setLineDash([10, 5]);
 
   context.beginPath();
