@@ -58,10 +58,10 @@ function rawRenderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors, 
   }
   // axes
   renderAxes(context, pixelsPerUnit);
-  // j-hat
-  renderVector(context, pixelsPerUnit, math.column(basis_matrix, 1), 'limegreen');
-  // i-hat
-  renderVector(context, pixelsPerUnit, math.column(basis_matrix, 0), 'red');
+  // j-hat (Okabe-Ito bluish green)
+  renderVector(context, pixelsPerUnit, math.column(basis_matrix, 1), '#009E73');
+  // i-hat (Okabe-Ito vermillion)
+  renderVector(context, pixelsPerUnit, math.column(basis_matrix, 0), '#D55E00');
 }
 
 /**
@@ -127,9 +127,9 @@ function renderDeterminant(context, pixelsPerUnit, basis_matrix) {
 
   // style
   context.lineWidth = 3;
-  // bluish green and yellow so they don't clash with the matrix colors
-  context.strokeStyle = negative ? '#A89A00' : '#009E73';
-  context.fillStyle = negative ? '#F0E442' : '#B3E2D5';
+  // sky blue and yellow so they don't clash with the matrix or arrow colors
+  context.strokeStyle = negative ? '#A89A00' : '#56B4E9';
+  context.fillStyle = negative ? '#F0E442' : '#CCE4F6';
 
   context.beginPath();
 
