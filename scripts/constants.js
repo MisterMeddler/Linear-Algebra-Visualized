@@ -15,7 +15,7 @@ const MIN_INPUT_VALUE = -5.0;
  * The number of decimal places a dragged basis vector is rounded to. Keeps the values shown in the
  * matrix inputs short and makes them exactly the values used in calculations.
  */
-const DRAG_DECIMAL_PLACES = 3;
+const DRAG_DECIMAL_PLACES = 2;
 
 /**
  * The spacing that dragged basis vectors snap to when snapping is turned on. Divides

@@ -35,23 +35,8 @@ function setAnimationPlaying(value) {
 }
 
 
-/**
- * Whether dragged basis vectors snap to the grid.
- */
-let snapToGrid = false;
-
-/**
- * Set the value of snapToGrid.
- * @param {boolean} value The new value of snapToGrid.
- */
-function setSnapToGrid(value) {
-  snapToGrid = value;
-}
-
-
 export {
   inputMatrices,
   activeInputMatrixIndex, setActiveInputMatrixIndex,
-  animationPlaying, setAnimationPlaying,
-  snapToGrid, setSnapToGrid
+  animationPlaying, setAnimationPlaying
 };

@@ -1,9 +1,9 @@
 import { gridElement, inputErrorElement, matrixInputElements } from '../../index.js';
 import { onAnimateButtonClick } from '../buttons.js';
-import { inputMatrices, activeInputMatrixIndex, animationPlaying, snapToGrid } from '../global_state.js';
+import { inputMatrices, activeInputMatrixIndex, animationPlaying } from '../global_state.js';
 import { updateMatrixInputValues } from '../matrices/update.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
-import { renderGrid, setGridBasisMatrix } from './grid.js';
+import { renderGrid, setGridBasisMatrix, snapToGrid } from './grid.js';
 import { clamp, roundToDecimals, snapToInterval } from '../math.js';
 import { MIN_INPUT_VALUE, MAX_INPUT_VALUE, DRAG_DECIMAL_PLACES, SNAP_INTERVAL } from '../constants.js';
 
