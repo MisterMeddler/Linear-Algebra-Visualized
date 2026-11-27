@@ -4,7 +4,8 @@ import {
   onAnimateButtonClick,
   onDeterminantButtonClick,
   onEigenvectorsButtonClick,
-  onSnapButtonClick
+  onSnapButtonClick,
+  onResetButtonClick
 } from './scripts/buttons.js';
 import { identityMatrix } from './scripts/math.js';
 import {
@@ -37,6 +38,7 @@ const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById(
 const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
 const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElementById('eigenvectors-btn'));
 const snapButton = /** @type {HTMLButtonElement} */ (document.getElementById('snap-btn'));
+const resetButton = /** @type {HTMLButtonElement} */ (document.getElementById('reset-btn'));
 
 
 // Event Listeners
@@ -54,6 +56,7 @@ animateButton.addEventListener('click', onAnimateButtonClick);
 determinantButton.addEventListener('click', onDeterminantButtonClick);
 eigenvectorsButton.addEventListener('click', onEigenvectorsButtonClick);
 snapButton.addEventListener('click', onSnapButtonClick);
+resetButton.addEventListener('click', onResetButtonClick);
 
 
 // Setup
@@ -72,5 +75,6 @@ export {
   animateButton,
   determinantButton,
   eigenvectorsButton,
-  snapButton
+  snapButton,
+  resetButton
 };

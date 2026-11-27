@@ -77,6 +77,9 @@ h1, h2 {
   flex-direction: column;
   flex: 0 1 auto;
 
+  /* match the canvas column's height so the reset button can live inline with the other buttons */
+  align-self: stretch;
+
   align-items: center;
   justify-content: center;
   gap: 20px;
@@ -98,7 +101,6 @@ h1, h2 {
 
   width: fit-content;
   padding: 10px;
-  margin-bottom: 20px;
   border: none;
 
   gap: 6px;
@@ -204,6 +206,10 @@ h1, h2 {
   flex-direction: column;
   flex: 0 0 auto;
 
+  /* span the full row height so the canvas top aligns with the matrix column
+     and the controls can sit at the bottom, inline with the reset button */
+  align-self: stretch;
+
   width: fit-content;
 
   align-items: stretch;
@@ -218,6 +224,9 @@ h1, h2 {
 .canvas-controls {
   display: flex;
   flex-wrap: wrap;
+
+  /* push to the bottom of the canvas column, inline with the reset button */
+  margin-top: auto;
 
   width: 100%;
   box-sizing: border-box;
@@ -280,6 +289,33 @@ h1, h2 {
   outline-offset: 3px;
 }
 
+#reset-btn {
+  /* push to the bottom of the matrix column, inline with the canvas controls */
+  margin-top: auto;
+
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+
+  transition: background-color 0.15s ease,
+              box-shadow 0.15s ease,
+              transform 0.15s ease;
+}
+
+#reset-btn:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+#reset-btn:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+
 /*
   Footer:
   Seperates footer from the main body and adds styling.
@@ -293,6 +329,15 @@ footer {
 }
 
 #matrix-input-error {
-  min-height: 1.2em;
+  /* wrapping error messages to prevent moving the grid */
+  width: 0;
+  min-width: 100%;
+
+  /* reserve 3 lines for spacing */
+  min-height: 3.6em;
+  margin: 0;
+
+  overflow-wrap: break-word;
+  text-align: center;
   color: #b00020;
 }
