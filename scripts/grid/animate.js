@@ -3,7 +3,7 @@ import { identityMatrix, lerp } from '../math.js';
 import { animationProgress } from '../../index.js';
 import { createAnimationZoom } from './animation-zoom.js';
 import { getAnimationStage } from './animation-timeline.js';
-import { renderGrid, setGridBasisMatrix, setGridScale } from './grid.js';
+import { renderGrid, setGridBasisMatrix, setGridLineColor, setGridScale } from './grid.js';
 
 // State
 
@@ -54,6 +54,7 @@ function stopAnimation() {
 
   animationProgress.value = 0;
   setGridScale(1);
+  setGridLineColor(null);
   setGridBasisMatrix(inputMatrices[activeInputMatrixIndex]);
   renderGrid();
 }
@@ -71,8 +72,8 @@ function animate(timestamp) {
   // The elapsed time since the start of the animation.
   const elapsedTime = timestamp - startTime;
 
-  // which matrix is moving and how far along it is
-  const { n, p, progress } = getAnimationStage(elapsedTime, inputMatrices.length);
+  // which matrix is moving, how far along it is, and the mixed line color
+  const { n, p, color, progress } = getAnimationStage(elapsedTime, inputMatrices.length);
 
   // The start position of the current linear interpolation.
   // Calculated by multiplying all previously animated matrices together.
@@ -107,6 +108,7 @@ function animate(timestamp) {
   }
   setGridBasisMatrix(basisMatrix);
   setGridScale(zoom.scale);
+  setGridLineColor(color);
   renderGrid();
 
   // Let the zoom settle after the transformations finish

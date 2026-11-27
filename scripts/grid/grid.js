@@ -16,6 +16,10 @@ let basisMatrix = identityMatrix();
 
 let gridScale = 1;
 
+// null means just use the selected matrix's color
+/** @type {string | null} */
+let gridLineColor = null;
+
 /**
  * Whether to show the determinant.
  */
@@ -44,6 +48,11 @@ function setGridScale(scale) {
   gridScale = scale;
 }
 
+/** @param {string | null} color */
+function setGridLineColor(color) {
+  gridLineColor = color;
+}
+
 /**
  * Toggle whether the grid shows the determinant.
  */
@@ -66,13 +75,13 @@ function toggleShowEigenvectors() {
  * `toggleShowDetermimant`, or `toggleShowEigenvectors`.
  */
 function renderGrid() {
-  const lineColor = MATRIX_COLORS[activeInputMatrixIndex];
+  const lineColor = gridLineColor ?? MATRIX_COLORS[activeInputMatrixIndex];
   rawRenderGrid(gridElement, basisMatrix, showDeterminant, showEigenvectors, gridScale, lineColor);
 }
 
 
 export {
-  setGridBasisMatrix, setGridScale,
+  setGridBasisMatrix, setGridScale, setGridLineColor,
   showDeterminant, toggleShowDeterminant,
   showEigenvectors, toggleShowEigenvectors,
   renderGrid

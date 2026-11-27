@@ -30,7 +30,7 @@ A webapp for helping learners visualize linear algebra operations for improving 
 - A coordinate plane that can render any 2x2 basis matrix, including its
   determinant and eigenvectors, with intuitively draggable basis vectors.
 - Multiple 2x2 matrix text inputs that sync with the grid as you type.
-- Color-coded matrices (orange, blue, reddish purple) whose colors match the transformed grid lines.
+- Color-coded matrices (orange, blue, reddish purple) whose colors match the transformed grid lines, with animation lines that transition from orange to green to vermillion in Oklab.
 - A progress bar above the animation controls that tracks the animation, with a short pause between transformations.
 - An animation zoom that adjusts the grid to keep the basis vectors visible, settling back in at the end.
 

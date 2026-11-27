@@ -2,6 +2,7 @@ import {animationPlaying, setAnimationPlaying } from './global_state.js';
 import { animateButton, determinantButton, eigenvectorsButton } from '../index.js';
 import { onGridLostPointercapture } from './grid/input.js';
 import { startAnimation, stopAnimation } from './grid/animate.js';
+import { supportsOklabMixing } from './matrices/colors.js';
 import {
   renderGrid,
   showDeterminant, toggleShowDeterminant,
@@ -12,6 +13,10 @@ import {
  * Called when the user clicks the Animate button.
  */
 function onAnimateButtonClick() {
+  if (!animationPlaying && !supportsOklabMixing()) {
+    window.alert('Your browser does not support the color transitions used by this animation');
+    return;
+  }
   setAnimationPlaying(!animationPlaying);
 
   animateButton.classList.toggle('active', animationPlaying);
