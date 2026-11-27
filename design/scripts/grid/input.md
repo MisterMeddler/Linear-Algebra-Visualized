@@ -22,8 +22,10 @@ movement.
 ## The Drag
 
 Every time the mouse moves in the drag state, the new mouse position is
-converted into the coordinate space and tracked into the global matrix state.
-Then, the matrix input values are updated and the new grid is rendered.
+converted into the coordinate space. If snap-to-grid is enabled, that position
+is then adjusted to the nearest round value. Finally, the position is saved into
+the global matrix state, the matrix `<input>` element's values are updated, and
+the new grid is rendered.
 
 ## The Up-Click
 
