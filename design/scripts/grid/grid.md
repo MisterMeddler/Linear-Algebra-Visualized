@@ -11,4 +11,4 @@ Each of these functionalities has been separated into its own file
 (`rendering.js`, `input.js`, and `animation.js`), with `grid.js` providing
 global state and coordinating renders with the rest of the application.
 
-Each code file has its own design document next to this one.
+Each code file has its own design document adjacent to this one.
