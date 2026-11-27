@@ -14,6 +14,8 @@ import { rawRenderGrid } from './rendering.js';
  */
 let basisMatrix = identityMatrix();
 
+let gridScale = 1;
+
 /**
  * Whether to show the determinant.
  */
@@ -35,6 +37,11 @@ let showEigenvectors = false;
  */
 function setGridBasisMatrix(matrix) {
   basisMatrix = matrix;
+}
+
+/** @param {number} scale */
+function setGridScale(scale) {
+  gridScale = scale;
 }
 
 /**
@@ -60,12 +67,12 @@ function toggleShowEigenvectors() {
  */
 function renderGrid() {
   const lineColor = MATRIX_COLORS[activeInputMatrixIndex];
-  rawRenderGrid(gridElement, basisMatrix, showDeterminant, showEigenvectors, lineColor);
+  rawRenderGrid(gridElement, basisMatrix, showDeterminant, showEigenvectors, gridScale, lineColor);
 }
 
 
 export {
-  setGridBasisMatrix,
+  setGridBasisMatrix, setGridScale,
   showDeterminant, toggleShowDeterminant,
   showEigenvectors, toggleShowEigenvectors,
   renderGrid

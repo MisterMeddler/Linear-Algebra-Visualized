@@ -18,9 +18,10 @@ import { ZERO_TOLERANCE } from '../constants.js';
  * @param {Matrix} basis_matrix The basis matrix of the coordinate space to render.
  * @param {boolean} showDeterminant Whether to show a parallelogram representing the determinant.
  * @param {boolean} showEigenvectors Whether to show lines along the real eigenvectors.
+ * @param {number} scale The animation zoom scale
  * @param {string} lineColor The color of the transformed grid lines
  */
-function rawRenderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors, lineColor) {
+function rawRenderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors, scale, lineColor) {
   // Get the `<canvas>` element's context, which is necessary for drawing on it.
   const context = canvas.getContext('2d');
   if (context === null) {
@@ -40,7 +41,7 @@ function rawRenderGrid(canvas, basis_matrix, showDeterminant, showEigenvectors, 
   context.scale(1, -1);
 
   // The number of canvas pixels per unit in the coordinate space.
-  const pixelsPerUnit = getPixelsPerUnit(canvasSize);
+  const pixelsPerUnit = getPixelsPerUnit(canvasSize) * scale;
 
   // Render the grid elements in order. Later elements are drawn on top of earlier elements.
 
@@ -79,11 +80,14 @@ function renderGridLines(context, pixelsPerUnit, basis_matrix, line_width, line_
 
   context.beginPath();
 
+  const step = Math.max(1, Math.ceil(getCanvasSize(context.canvas) / (2 * pixelsPerUnit * extent)));
+  const visibleExtent = extent * step;
+
   // horizontal lines
   for (let i = 0; i < 31; i++) {
     // column-vector endpoints at the bottom-left and bottom-right, moving up with each iteration
-    let from = math.matrix([[-extent * pixelsPerUnit], [(-extent + i) * pixelsPerUnit]]);
-    let to = math.matrix([[extent * pixelsPerUnit], [(-extent + i) * pixelsPerUnit]]);
+    let from = math.matrix([[-visibleExtent * pixelsPerUnit], [(-visibleExtent + i * step) * pixelsPerUnit]]);
+    let to = math.matrix([[visibleExtent * pixelsPerUnit], [(-visibleExtent + i * step) * pixelsPerUnit]]);
 
     // transform the endpoints according to the basis matrix
     from = math.multiply(basis_matrix, from);
@@ -96,8 +100,8 @@ function renderGridLines(context, pixelsPerUnit, basis_matrix, line_width, line_
   // vertical lines
   for (let i = 0; i < 31; i++) {
     // column-vector endpoints at the bottom-left and top-left, moving right with each iteration
-    let from = math.matrix([[(-extent + i) * pixelsPerUnit], [-extent * pixelsPerUnit]]);
-    let to = math.matrix([[(-extent + i) * pixelsPerUnit], [extent * pixelsPerUnit]]);
+    let from = math.matrix([[(-visibleExtent + i * step) * pixelsPerUnit], [-visibleExtent * pixelsPerUnit]]);
+    let to = math.matrix([[(-visibleExtent + i * step) * pixelsPerUnit], [visibleExtent * pixelsPerUnit]]);
 
     // transform the endpoints according to the basis matrix
     from = math.multiply(basis_matrix, from);
@@ -183,7 +187,7 @@ function renderEigenvectors(context, pixelsPerUnit, basis_matrix) {
 
   for (const { vector } of eigenvectors) {
     // how far to go from the origin, in pixels, to reach past the edge of the grid
-    const length = extent * pixelsPerUnit;
+    const length = Math.max(extent * pixelsPerUnit, getCanvasSize(context.canvas));
 
     //the x and y components of the eigenvector, stretched to that length
     const x = vector.get([0]) * length;
@@ -235,14 +239,15 @@ function renderAxes(context, pixelsPerUnit) {
   context.strokeStyle = 'black';
 
   context.beginPath();
+  const length = Math.max(extent * pixelsPerUnit, getCanvasSize(context.canvas) / 2);
 
   // x-axis
-  context.moveTo(-extent * pixelsPerUnit, 0);
-  context.lineTo(extent * pixelsPerUnit, 0);
+  context.moveTo(-length, 0);
+  context.lineTo(length, 0);
 
   // y-axis
-  context.moveTo(0, -extent * pixelsPerUnit);
-  context.lineTo(0, extent * pixelsPerUnit);
+  context.moveTo(0, -length);
+  context.lineTo(0, length);
 
   context.stroke();
 }

@@ -1,8 +1,9 @@
 import { activeInputMatrixIndex, inputMatrices } from '../global_state.js';
 import { identityMatrix, lerp } from '../math.js';
 import { animationProgress } from '../../index.js';
+import { createAnimationZoom } from './animation-zoom.js';
 import { getAnimationStage } from './animation-timeline.js';
-import { renderGrid, setGridBasisMatrix } from './grid.js';
+import { renderGrid, setGridBasisMatrix, setGridScale } from './grid.js';
 
 // State
 
@@ -19,12 +20,16 @@ let animationRequestID = null;
  */
 let startTime = null;
 
+let animationZoom = createAnimationZoom();
+let settlingGap = null;
 
 // Setters
 
 function resetState() {
   animationRequestID = null;
   startTime = null;
+  animationZoom = createAnimationZoom();
+  settlingGap = null;
 }
 
 
@@ -48,6 +53,7 @@ function stopAnimation() {
   resetState();
 
   animationProgress.value = 0;
+  setGridScale(1);
   setGridBasisMatrix(inputMatrices[activeInputMatrixIndex]);
   renderGrid();
 }
@@ -84,20 +90,30 @@ function animate(timestamp) {
   const c = lerp(previousMatrix.get([1, 0]), nextMatrix.get([1, 0]), p);
   const d = lerp(previousMatrix.get([1, 1]), nextMatrix.get([1, 1]), p);
 
-  // Render the linearly interpolated matrix.
-  setGridBasisMatrix(math.matrix([
+  const basisMatrix = math.matrix([
     [a, b],
     [c, d]
-  ]));
-  animationProgress.value = progress;
+  ]);
+  const zoom = animationZoom.update(basisMatrix, timestamp);
+  if (progress < 1) {
+    animationProgress.value = 0.9 * progress;
+  } else if (zoom.settled) {
+    animationProgress.value = 1;
+  } else {
+    // Save the last bit of progress for the zoom settling
+    const gap = zoom.target - zoom.scale;
+    settlingGap ??= gap;
+    animationProgress.value = 0.9 + 0.1 * (1 - gap / settlingGap);
+  }
+  setGridBasisMatrix(basisMatrix);
+  setGridScale(zoom.scale);
   renderGrid();
 
-  // If the animation is not finished, queue the next frame.
-  if (progress < 1) {
+  // Let the zoom settle after the transformations finish
+  if (progress < 1 || !zoom.settled) {
     animationRequestID = window.requestAnimationFrame(animate);
   }
-  // If the animation is finished, don't queue another frame, but leave the grid on the final frame
-  // of the animation. The grid doesn't update again until the animation is stopped by the user.
+  // Keep the final frame visible until the user stops the animation
   else {
     resetState();
   }
