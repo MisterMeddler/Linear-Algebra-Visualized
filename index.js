@@ -3,7 +3,8 @@ import { renderGrid, setGridBasisMatrix } from './scripts/grid/grid.js';
 import {
   onAnimateButtonClick,
   onDeterminantButtonClick,
-  onEigenvectorsButtonClick
+  onEigenvectorsButtonClick,
+  onSnapButtonClick
 } from './scripts/buttons.js';
 import { identityMatrix } from './scripts/math.js';
 import {
@@ -35,6 +36,7 @@ const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('g
 const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById('animate-btn'));
 const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
 const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElementById('eigenvectors-btn'));
+const snapButton = /** @type {HTMLButtonElement} */ (document.getElementById('snap-btn'));
 
 
 // Event Listeners
@@ -51,6 +53,7 @@ gridElement.addEventListener('lostpointercapture', onGridLostPointercapture);
 animateButton.addEventListener('click', onAnimateButtonClick);
 determinantButton.addEventListener('click', onDeterminantButtonClick);
 eigenvectorsButton.addEventListener('click', onEigenvectorsButtonClick);
+snapButton.addEventListener('click', onSnapButtonClick);
 
 
 // Setup
@@ -68,5 +71,6 @@ export {
   gridElement,
   animateButton,
   determinantButton,
-  eigenvectorsButton
+  eigenvectorsButton,
+  snapButton
 };

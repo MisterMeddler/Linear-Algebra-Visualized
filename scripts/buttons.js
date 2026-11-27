@@ -1,11 +1,12 @@
-import {animationPlaying, setAnimationPlaying } from './global_state.js';
-import { animateButton, determinantButton, eigenvectorsButton } from '../index.js';
+import { animationPlaying, setAnimationPlaying } from './global_state.js';
+import { animateButton, determinantButton, eigenvectorsButton, snapButton } from '../index.js';
 import { onGridLostPointercapture } from './grid/input.js';
 import { startAnimation, stopAnimation } from './grid/animate.js';
 import {
   renderGrid,
   showDeterminant, toggleShowDeterminant,
-  showEigenvectors, toggleShowEigenvectors
+  showEigenvectors, toggleShowEigenvectors,
+  snapToGrid, toggleSnapToGrid
 } from './grid/grid.js';
 
 /**
@@ -53,4 +54,13 @@ function onEigenvectorsButtonClick() {
   renderGrid();
 }
 
-export { onAnimateButtonClick, onDeterminantButtonClick, onEigenvectorsButtonClick };
+/**
+ * Called when the user clicks the Snap to Grid button.
+ */
+function onSnapButtonClick() {
+  toggleSnapToGrid();
+
+  snapButton.classList.toggle('active', snapToGrid);
+}
+
+export { onAnimateButtonClick, onDeterminantButtonClick, onEigenvectorsButtonClick, onSnapButtonClick };
