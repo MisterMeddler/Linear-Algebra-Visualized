@@ -73,4 +73,43 @@ function lerp(a, b, t) {
   return a + (b - a) * t;
 }
 
-export { identityMatrix, realEigenvectors, isScalingMatrix, lerp };
+/**
+ * Keep a number inside a range by moving it to the nearest end if it falls outside.
+ * @param {number} value The number to keep in range.
+ * @param {number} min The smallest allowed value.
+ * @param {number} max The largest allowed value.
+ * @returns {number} The value, or min or max if the value is outside the range.
+ */
+function clamp(value, min, max) {
+  // raise the value to at least min, then lower it to at most max
+  return Math.min(Math.max(value, min), max);
+}
+
+/**
+ * Round a number to a set number of decimal places.
+ * @param {number} value The number to round.
+ * @param {number} places How many decimal places to keep.
+ * @returns {number} The value rounded to that many decimal places.
+ */
+function roundToDecimals(value, places) {
+  // shift the decimal point right, round to a whole number, then shift it back
+  // dividing at the end (not multiplying by 0.001) avoids results like 4.8500000000000005
+  const factor = 10 ** places;
+  return Math.round(value * factor) / factor;
+}
+
+/**
+ * Move a number to the nearest multiple of an interval, such as the nearest 0.5.
+ * @param {number} value The number to snap.
+ * @param {number} interval The spacing between snap points.
+ * @returns {number} The multiple of the interval closest to the value.
+ */
+function snapToInterval(value, interval) {
+  // count how many intervals fit in the value and round to a whole count,
+  // then divide by the number of intervals per unit (2 for 0.5)
+  // dividing (not multiplying by the interval) keeps intervals like 0.1 from giving 0.30000000000000004
+  const steps = Math.round(value / interval);
+  return steps / (1 / interval);
+}
+
+export { identityMatrix, realEigenvectors, isScalingMatrix, lerp, clamp, roundToDecimals, snapToInterval };
