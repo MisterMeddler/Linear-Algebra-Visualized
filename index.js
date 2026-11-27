@@ -33,6 +33,7 @@ const inputErrorElement =/** @type {HTMLParagraphElement} */ (document.getElemen
 const gridElement = /** @type {HTMLCanvasElement} */ (document.getElementById('grid'));
 
 const animateButton = /** @type {HTMLButtonElement} */ (document.getElementById('animate-btn'));
+const animationProgress = /** @type {HTMLProgressElement} */ (document.getElementById('animation-progress'));
 const determinantButton = /** @type {HTMLButtonElement} */ (document.getElementById('determinant-btn'));
 const eigenvectorsButton = /** @type {HTMLButtonElement} */ (document.getElementById('eigenvectors-btn'));
 
@@ -67,6 +68,7 @@ export {
   inputErrorElement,
   gridElement,
   animateButton,
+  animationProgress,
   determinantButton,
   eigenvectorsButton
 };

@@ -31,6 +31,7 @@ A webapp for helping learners visualize linear algebra operations for improving 
   determinant and eigenvectors, with intuitively draggable basis vectors.
 - Multiple 2x2 matrix text inputs that sync with the grid as you type.
 - Color-coded matrices (orange, blue, reddish purple) whose colors match the transformed grid lines.
+- A progress bar above the animation controls that tracks the animation, with a short pause between transformations.
 
 
 ---

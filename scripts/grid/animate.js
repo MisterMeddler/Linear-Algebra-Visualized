@@ -1,11 +1,8 @@
 import { activeInputMatrixIndex, inputMatrices } from '../global_state.js';
 import { identityMatrix, lerp } from '../math.js';
+import { animationProgress } from '../../index.js';
+import { getAnimationStage } from './animation-timeline.js';
 import { renderGrid, setGridBasisMatrix } from './grid.js';
-
-// Constants
-
-const SECONDS_PER_TRANSFORMATION = 1.5;
-
 
 // State
 
@@ -50,6 +47,7 @@ function stopAnimation() {
 
   resetState();
 
+  animationProgress.value = 0;
   setGridBasisMatrix(inputMatrices[activeInputMatrixIndex]);
   renderGrid();
 }
@@ -67,17 +65,8 @@ function animate(timestamp) {
   // The elapsed time since the start of the animation.
   const elapsedTime = timestamp - startTime;
 
-  // The progress through the animation. On the interval [0, 2.999]:
-  // - [0, 1): The first transformation.
-  // - [1, 2): The second transformation.
-  // - [2, 2.999]: The third transformation.
-  const t = math.min(elapsedTime / (SECONDS_PER_TRANSFORMATION * 1000), 2.999);
-
-  // The index of the input matrix that is currently being animated.
-  const n = math.floor(t);
-
-  // The progress through the current transformation. On the interval [0, 1).
-  const p = t - n;
+  // which matrix is moving and how far along it is
+  const { n, p, progress } = getAnimationStage(elapsedTime, inputMatrices.length);
 
   // The start position of the current linear interpolation.
   // Calculated by multiplying all previously animated matrices together.
@@ -100,10 +89,11 @@ function animate(timestamp) {
     [a, b],
     [c, d]
   ]));
+  animationProgress.value = progress;
   renderGrid();
 
   // If the animation is not finished, queue the next frame.
-  if (t < 2.999) {
+  if (progress < 1) {
     animationRequestID = window.requestAnimationFrame(animate);
   }
   // If the animation is finished, don't queue another frame, but leave the grid on the final frame

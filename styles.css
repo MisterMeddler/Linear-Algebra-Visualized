@@ -236,6 +236,11 @@ h1, h2 {
   gap: 8px;
 }
 
+#animation-progress {
+  width: 100%;
+  accent-color: var(--accent-dark);
+}
+
 /*
   Buttons:
   Adds styling to the canvas buttons
