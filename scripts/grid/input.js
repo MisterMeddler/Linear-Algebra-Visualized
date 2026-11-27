@@ -1,6 +1,12 @@
-import { gridElement } from '../../index.js';
-import { inputMatrices, activeInputMatrixIndex } from '../global_state.js';
+import { gridElement, inputErrorElement, matrixInputElements } from '../../index.js';
+import { onAnimateButtonClick } from '../buttons.js';
+import { inputMatrices, activeInputMatrixIndex, animationPlaying } from '../global_state.js';
+import { updateMatrixInputValues } from '../matrices/update.js';
 import { getCanvasSize, getPixelsPerUnit } from './config.js';
+import { renderGrid, setGridBasisMatrix, snapToGrid } from './grid.js';
+import { clamp, roundToDecimals, snapToInterval } from '../math.js';
+import { MIN_INPUT_VALUE, MAX_INPUT_VALUE, DRAG_DECIMAL_PLACES, SNAP_INTERVAL } from '../constants.js';
+
 
 // State
 
@@ -21,6 +27,11 @@ let selectedColumn = null;
  * @param {PointerEvent} ev The event information.
  */
 function onGridPointerdown(ev) {
+  // If the animation is playing, stop it as if the user pressed the Animate button.
+  if (animationPlaying) {
+    onAnimateButtonClick();
+  }
+
   const canvasSize = getCanvasSize(gridElement);
   const pixelsPerUnit = getPixelsPerUnit(canvasSize);
 
@@ -80,10 +91,40 @@ function onGridPointermove(ev) {
   // The matrix currently accepting input.
   const inputMatrix = inputMatrices[activeInputMatrixIndex];
 
-  inputMatrix.set([0, selectedColumn], pointerX);
-  inputMatrix.set([1, selectedColumn], pointerY);
+  // The vector's new x- and y-coordinates. Each step below adjusts them before they are stored.
+  let targetX = pointerX;
+  let targetY = pointerY;
 
-  gridElement.dispatchEvent(new Event('matrixchange'));
+  // If snapping is turned on, move the coordinates to the nearest snap point first. The rounding
+  // and clamping below leave snapped values unchanged.
+  if (snapToGrid) {
+    targetX = snapToInterval(targetX, SNAP_INTERVAL);
+    targetY = snapToInterval(targetY, SNAP_INTERVAL);
+  }
+
+  // Round to a fixed number of decimal places so that the text fields show exactly the values
+  // used in calculations.
+  targetX = roundToDecimals(targetX, DRAG_DECIMAL_PLACES);
+  targetY = roundToDecimals(targetY, DRAG_DECIMAL_PLACES);
+
+  // Keep the coordinates inside the allowed input range so that the text fields only ever show
+  // values they would accept. This is done last so that dragging past the edge gives exactly 5.
+  targetX = clamp(targetX, MIN_INPUT_VALUE, MAX_INPUT_VALUE);
+  targetY = clamp(targetY, MIN_INPUT_VALUE, MAX_INPUT_VALUE);
+
+  inputMatrix.set([0, selectedColumn], targetX);
+  inputMatrix.set([1, selectedColumn], targetY);
+
+  updateMatrixInputValues();
+
+  // A drag always gives valid values, so clear any error left over from typing.
+  inputErrorElement.textContent = '';
+  for (const element of matrixInputElements) {
+    element.removeAttribute('aria-invalid');
+  }
+
+  setGridBasisMatrix(inputMatrix);
+  renderGrid();
 }
 
 /**
@@ -91,7 +132,7 @@ function onGridPointermove(ev) {
  * 
  * Frees the mouse movement tracker and resets the dragging state.
  */
-function onGridLostpointercapture() {
+function onGridLostPointercapture() {
   // Stop tracking pointer movement.
   gridElement.removeEventListener('pointermove', onGridPointermove);
 
@@ -99,4 +140,5 @@ function onGridLostpointercapture() {
   selectedColumn = null;
 }
 
-export { onGridPointerdown, onGridLostpointercapture };
+
+export { onGridPointerdown, onGridLostPointercapture };
